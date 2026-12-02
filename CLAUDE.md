@@ -162,6 +162,9 @@ uv run mypy app_portfolio portfolio        # 3. checa tipos (NÃO altera, só re
 uv run pytest                              # 4. roda os testes
 ```
 
+O `.githooks/pre-commit` roda essa sequência só verificando e aborta o commit na primeira falha;
+ative uma vez por clone com `git config core.hooksPath .githooks` e nunca pule com `--no-verify`.
+
 - ⚠️ O pytest roda com `strict = true` e `filterwarnings = ["error"]` (tabela `[tool.pytest]`): todo aviso vira falha, inclusive o `ResourceWarning` de arquivo ou imagem aberta sem `with`. Exceção só pontual, com o motivo comentado no `pyproject.toml`.
 - ⚠️ Teste de padrão (regex, vocabulário, leitor de HTML) que pede zero ocorrências leva casos que o padrão acusa e quase-acertos no próprio arquivo: um padrão que nunca casa também acha zero.
 
