@@ -17,55 +17,35 @@ pelo `DIRETORIO_DADOS`); receita de build da plataforma no `railpack.json`
 ## Comandos Comuns
 
 ```bash
-# Sincronizar o ambiente (.venv) a partir do uv.lock — dev: runtime + grupo dev (padrão)
+# Sincronizar o ambiente (.venv) a partir do uv.lock: runtime + grupo dev (padrão)
 uv sync
 
 # Ambiente de produção: runtime + extra de prod (gunicorn), sem ferramentas de dev
 uv sync --no-dev --extra prod
 
-# Gerenciar dependências (atualiza pyproject.toml + uv.lock automaticamente)
-uv add <pacote>                       # dependência de runtime
-uv add --dev <pacote>                 # ferramenta de desenvolvimento
-uv remove <pacote>
-uv lock --upgrade-package <pacote>    # atualiza só um pacote no lock
-
-# Iniciar servidor de desenvolvimento (requer .env com SECRET_KEY)
+# Servidor de desenvolvimento (requer .env com SECRET_KEY)
 uv run python manage.py runserver
 
-# Migrações do banco de dados
+# Migrações, superusuário e dados de demonstração (este só com DEBUG=True)
 uv run python manage.py makemigrations
 uv run python manage.py migrate
-
-# Criar superusuário para o Admin
 uv run python manage.py createsuperuser
-
-# Dados de demonstração (só com DEBUG=True)
 uv run python manage.py semear_dados_demo
 
 # Coletar arquivos estáticos (pré-deploy)
 uv run python manage.py collectstatic --noinput
 
-# Executar todos os testes
-uv run pytest
-
-# Executar um teste específico
+# Um teste específico; a suíte com cobertura
 uv run pytest app_portfolio/tests.py::TestSegurancaContato::test_rate_limit_blocking -v
-
-# Executar testes com relatório de cobertura
 uv run pytest --cov=app_portfolio --cov-report=term-missing
 
-# Linting, formatação e type checking (config centralizada em pyproject.toml)
-uv run ruff check .                        # Lint (substitui flake8 + isort)
-uv run ruff check --fix .                  # Corrige automaticamente o que for seguro
-uv run black .                             # Formatação
-uv run mypy app_portfolio portfolio        # Verificação de tipos estáticos (mypy + django-stubs)
-
-# Auditoria de dependências (CVEs conhecidas)
+# Auditoria de dependências (CVEs conhecidas) e postura de produção (SSL, HSTS, cookies, headers)
 uv run pip-audit
-
-# Checagem de postura de produção (SSL, HSTS, cookies, headers)
 DEBUG=False uv run python manage.py check --deploy
 ```
+
+Dependências: `uv add`, `uv add --dev`, `uv remove` e `uv lock --upgrade-package` (detalhes em
+`docs/referencia/dependencias-e-cache.md`). O portão de qualidade está em "Qualidade e Automação".
 
 ## Variáveis de Ambiente
 
@@ -91,77 +71,19 @@ serve de template documentado com todos os placeholders.
 ### Estrutura do projeto
 
 ```
-portfolio/           # Configuração do projeto Django (settings, urls raiz, wsgi/asgi)
-app_portfolio/        # A única aplicação
-  apps.py              # AppConfig da aplicação
-  models.py           # Todos os modelos de dados
-  views.py             # home (GET da vitrine, habilidades agrupadas por nível + POST do contato) e servir_midia (/media/ com e sem DEBUG)
-  forms.py             # MensagemContatoForm (ModelForm)
-  admin.py             # Admin customizado para cada modelo
-  utils.py             # converter_para_webp() — conversor universal de imagem
-  middleware.py        # PermissionsPolicyMiddleware: cabeçalho Permissions-Policy (o Django não tem configuração para ele)
-  cache.py             # CacheArquivoAtomico: FileBasedCache com add() atômico (trava de arquivo), usado pelo rate limit
-  urls.py              # URLs da aplicação: a home, robots.txt, sitemap.xml, .well-known/security.txt, favicon.svg e apple-touch-icon.png
-  marca.py             # Marca gerada das iniciais do Perfil: monograma, favicon SVG e ícone de tela inicial PNG (spec 008)
-  descoberta.py        # Metadados do <head> (montar_metadados) e as views de robots.txt, sitemap.xml e security.txt (spec 007)
-  tests.py             # Suíte de testes (pytest): modelos, view e segurança do contato, ver "Qualidade" abaixo
-  test_conversao_webp.py # A conversão para WebP fecha o arquivo da imagem já gravada
-  test_interface.py    # Testes das correções da auditoria de interface (spec 004): HTML, view, páginas de erro, CSS e JS lidos como texto
-  test_semear_dados_demo.py # Testes do comando de demonstração e do Lighthouse CI
-  test_descoberta.py   # URL_PUBLICA, metadados do <head>, imagens do cartão e os arquivos de descoberta, inclusive o prazo do Expires
-  test_redesenho.py    # Redesenho da home (spec 008): hero, ordem, cartão, chips, rodapé, marca e a migração de ida e volta
-  test_readme_en.py    # Compara o README.en.md com o README.md (títulos, tabela, selos, blocos, links)
-  test_comentarios_templates.py # Guarda a regra dos comentários dos templates ({# #}, nunca <!-- -->)
-  test_estilo_inline.py # Barra style= e <style> nos templates (a CSP não aceita estilo inline) e confere o honeypot escondido pela classe
-  test_impessoalidade.py # Falha se o nome do mantenedor aparecer em arquivo versionado ou se este arquivo citar skill pessoal
-  conftest.py          # Fixtures de toda a suíte: STATIC_ROOT numa pasta vazia (com avisos virando falha, o WhiteNoise derrubaria cada pedido)
-  management/commands/semear_dados_demo.py # Dados fictícios (Lighthouse CI e dev)
-  migrations/
-templates/            # Templates HTML na raiz do projeto (não dentro de app_portfolio)
-  base.html
-  home.html            # Única página: Hero, Sobre, Projetos, Habilidades, Contato
-  erro.html            # Base independente das páginas de erro (não herda o base.html)
-  400.html             # Pedido inválido, ex.: Host fora do ALLOWED_HOSTS (estende erro.html)
-  403.html             # Ação não permitida (estende erro.html)
-  403_csrf.html        # Falha de CSRF: o Django procura este nome, não o 403.html (estende erro.html)
-  404.html             # Página não encontrada (estende erro.html)
-  500.html             # Erro do servidor, sem banco e sem contexto (estende erro.html)
-static/
-  css/styles.css       # Folha única (4 espaços, aspas simples): tokens, seções, avisos, erro, toque, movimento reduzido
-  css/fontes.css       # @font-face de Inter e JetBrains Mono (hospedadas em static/fonts/)
-  fonts/               # woff2 variáveis (latin) + licenças OFL
-  js/main.js           # JavaScript vanilla (menu mobile com inert, filtros, avisos, formulário AJAX)
-  icons/                # SVGs de UI, social/ só com GitHub e LinkedIn; default_perfil/default_projeto.webp, favicon.webp e apple-touch-icon.png (reservas sem perfil)
-  img/portfolio-django-divulgacao.jpg # Cartão da demo nas redes sociais e social preview do repositório (1280×640; o envio ao GitHub é manual, em Settings)
-railpack.json          # Receita de build e start da Railway (uv sync --locked, collectstatic; migrate && gunicorn)
-pyproject.toml         # Gerenciado com uv. [project]=runtime, [dependency-groups].dev, [project.optional-dependencies].prod + config das ferramentas (ruff, black, mypy, pytest)
-uv.lock                # Lock único gerado por `uv lock` — todo o grafo pinado (NUNCA editar à mão)
-.python-version        # Fixa o Python 3.12 (o piso) no desenvolvimento
-.venv/                 # Ambiente virtual gerenciado pelo uv (gitignored; criado por `uv sync`)
-.env.example           # Template documentado de variáveis de ambiente (commitado no repo)
-django_cache/          # Cache em arquivo do rate limit (gitignored)
-media/                 # Uploads do Admin (gitignored)
-assets/                # Capa dos READMEs (portfolio-django-home-desktop-e-celular.webp)
-README.en.md           # README em inglês (repo público é bilíngue): mesmas seções do README.md, na mesma ordem
-CONTRIBUTING.md        # Guia de contribuição
-SECURITY.md            # Política de segurança: relato privado pelos avisos do GitHub, prazos e escopo
-CODE_OF_CONDUCT.md     # Contributor Covenant 3.0 (original em inglês); denúncia pelo relato privado do GitHub
-LICENSE                # MIT
-.github/                # Serviços do GitHub (commitado)
-  workflows/ci.yml       # CI: job "qualidade" (ruff/black/mypy/pytest) + job "seguranca" (pip-audit + check --deploy); em push na main e em PR
-  workflows/pip-audit.yml # pip-audit semanal sobre o uv.lock (segunda 09:00 de São Paulo e à mão)
-  workflows/codeql.yml   # CodeQL (code scanning) de Python: PR, main e semanal
-  workflows/lighthouse.yml # Lighthouse CI (config e resumo em .github/lighthouse/)
-  dependabot.yml         # PRs de atualização de dependências aos domingos, agrupados por ecossistema (uv + github-actions)
-  ISSUE_TEMPLATE/        # Formulário de dúvida, erro ou sugestão (+ config.yml sem issue em branco e com o atalho para o aviso privado de segurança)
-  pull_request_template.md  # Corpo padrão do PR: o quê/por quê e "Closes #N"
-specs/                  # Especificações (spec-driven development); ver specs/README.md
-  README.md              # Metodologia, convenções e índice das specs
-  NNN-feature/            # requirements.md + design.md + tasks.md por feature
-docs/
-  stack.md                # Mapa de cada tecnologia da stack: o que faz, por que foi escolhida, o que estudar
-  referencia/             # Detalhes que não cabem aqui (arquitetura, configurações, quarentena do uv, cache, CI, interface)
+portfolio/        # Configuração do projeto Django (settings, urls raiz, wsgi/asgi)
+app_portfolio/    # A única aplicação: models, views, forms, admin, utils, marca, descoberta e os testes ao lado
+templates/        # Templates na raiz do projeto (home, base e páginas de erro sobre o erro.html)
+static/           # styles.css, fontes.css, fonts/, js/main.js, icons/ e img/
+specs/            # Spec-driven development; índice em specs/README.md
+docs/             # stack.md e referencia/ (os mergulhos por assunto)
+.github/          # CI, pip-audit semanal, CodeQL, Lighthouse CI, Dependabot e templates
+railpack.json     # Receita de build e start da Railway
+uv.lock           # Lock gerado pelo uv (NUNCA editar à mão)
 ```
+
+A árvore comentada, arquivo por arquivo (testes inclusive), está em
+`docs/referencia/estrutura.md`.
 
 ### Modelos, imagens e formulário de contato
 
@@ -229,12 +151,8 @@ estáticos, mídia (`servir_midia`), dados graváveis, banco, log e e-mail:
 
 ## Qualidade e Automação (`pyproject.toml`)
 
-Toda a configuração das ferramentas de qualidade é centralizada no
-`pyproject.toml` (PEP 518): `black`, `ruff` (lint + isort), `pytest`,
-`coverage` e `mypy` (modo strict, com `django-stubs`). A suíte de testes
-relaxa `disallow_untyped_defs`/`disallow_incomplete_defs` porque usa fixtures
-do `pytest-django` (`client`, `settings`) injetadas por parâmetro, sem tipo
-prático a anotar sem importar internals do pytest.
+A configuração de `black`, `ruff`, `pytest`, `coverage` e `mypy` (strict, com `django-stubs`) fica
+no `pyproject.toml`; os detalhes e onde ficam os testes estão em `docs/referencia/estrutura.md`.
 
 **Fluxo de qualidade (rodar a partir da raiz, antes de commitar):**
 ```bash
@@ -243,11 +161,6 @@ uv run black .                             # 2. formata (ALTERA arquivos)
 uv run mypy app_portfolio portfolio        # 3. checa tipos (NÃO altera, só reporta)
 uv run pytest                              # 4. roda os testes
 ```
-
-Os testes ficam em arquivos ao lado do código, não numa pasta `tests/` (uma
-única view e um punhado de models não justificam a divisão por módulo); o que
-cada arquivo cobre está na árvore de "Estrutura do projeto". O `test_interface.py`
-tem fixtures de isolamento próprias e um override no mypy.
 
 - ⚠️ O pytest roda com `strict = true` e `filterwarnings = ["error"]` (tabela `[tool.pytest]`): todo aviso vira falha, inclusive o `ResourceWarning` de arquivo ou imagem aberta sem `with`. Exceção só pontual, com o motivo comentado no `pyproject.toml`.
 - ⚠️ Teste de padrão (regex, vocabulário, leitor de HTML) que pede zero ocorrências leva casos que o padrão acusa e quase-acertos no próprio arquivo: um padrão que nunca casa também acha zero.
@@ -284,12 +197,9 @@ Na dúvida, o nível de cima.
 ## Gestão de Dependências (uv)
 
 O projeto é gerenciado pelo **uv**; a "parte humana" fica no `pyproject.toml` (diretas de
-runtime, grupo `dev`, extra `prod`, `package = false`) e o `uv.lock` trava o grafo completo.
-Comandos em "Comandos Comuns". Como os dois se dividem, o que é direto e o que é transitivo:
+runtime, grupo `dev`, extra `prod`, `package = false`) e o `uv.lock` trava o grafo completo, com a
+quarentena de 7 dias (`exclude-newer`). Direto, transitivo, exceções e prazos:
 `docs/referencia/dependencias-e-cache.md`.
 
 > ⚠️ **Não regredir:** o `uv.lock` nunca é editado à mão, e o `pyproject.toml` e o `uv.lock`
 > vão sempre no mesmo commit.
-
-**Quarentena de 7 dias:** `[tool.uv] exclude-newer = "7 days"` (lock só com versões de 7+ dias).
-Exceções e prazos: `docs/referencia/dependencias-e-cache.md`.
