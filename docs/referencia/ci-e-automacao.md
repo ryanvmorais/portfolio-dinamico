@@ -12,6 +12,13 @@ O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `co
 `main` e uma vez por semana; não é check obrigatório. O Dependabot (`.github/dependabot.yml`, `uv` +
 `github-actions`) cobre a varredura contínua de dependências.
 
+## pre-commit versionado
+
+`.githooks/pre-commit` roda a mesma sequência do job `qualidade` (`ruff check` → `black --check` →
+`mypy app_portfolio portfolio` → `pytest`), só verificando, e aborta o commit na primeira falha.
+Ative uma vez por clone com `git config core.hooksPath .githooks`. O `.gitattributes` mantém o hook
+em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh` e o hook não roda.
+
 ## pip-audit semanal
 
 O `pip-audit` roda toda segunda, às 09:00 de São Paulo (e à mão), sobre o `uv.lock`
