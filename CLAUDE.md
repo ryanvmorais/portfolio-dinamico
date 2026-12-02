@@ -270,6 +270,17 @@ A pasta `specs/` documenta cada feature em três arquivos versionados —
 requisito`). A metodologia, o status e o índice completo estão em
 `specs/README.md`.
 
+**Issue, PR ou spec, conforme o tamanho da mudança:**
+
+- **Simples** (escopo evidente pelo diff, sem decisão a discutir: texto, docs, dependência, CI,
+  correção pontual): direto num PR.
+- **Complexa** (pede contexto, tem mais de uma solução, muda comportamento visível ou cabe em mais
+  de um PR): uma issue antes, e o PR a fecha com `Closes #N`.
+- **Grande** (funcionalidade nova, arquitetura, contrato público, migração): uma spec em `specs/`
+  (requirements → design → tasks, cada fase aprovada antes da seguinte), acompanhada por uma issue.
+
+Na dúvida, o nível de cima.
+
 ## Gestão de Dependências (uv)
 
 O projeto é gerenciado pelo **uv**; a "parte humana" fica no `pyproject.toml` (diretas de
