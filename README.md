@@ -49,7 +49,7 @@ Para quem está começando, o maior desafio não é decorar comandos do Django, 
   <img alt="Animação da demo em três passos: na seção Habilidades, o chip Django mostra 3 projetos; depois do clique, a seção Projetos diz &quot;Mostrando 3 projetos com Django&quot;, com o botão &quot;Limpar filtro&quot;; por fim, o &quot;Como foi feito&quot; de um cartão aberto, com problema, papel, decisão técnica e resultado" src="assets/portfolio-django-filtro-de-habilidades.webp">
 </picture>
 
-_A demo no ar, em três passos: o chip Django filtra os projetos e o estudo de caso abre no próprio cartão. A faixa de legenda, o anel no que vai ser clicado e o ritmo dos quadros foram compostos por script._
+_A demo no ar, em três passos: o chip Django filtra os projetos e o estudo de caso abre no próprio cartão._
 
 9. **Marca gerada do nome:** o logo, o favicon e o ícone de tela inicial do celular saem das iniciais do nome cadastrado no Perfil. O favicon é um SVG montado no servidor, e o ícone é um PNG desenhado pelo Pillow com a fonte do próprio projeto: quem clona o template tem uma marca própria sem editar imagem nenhuma.
 10. **Slugs nas Categorias:** cada `CategoriaProjeto` tem um *Slug* único (ex.: `web`, `api`), um identificador curto e legível. O filtro da seção de projetos usa esse valor para mostrar e esconder os cards sem recarregar a página.

@@ -49,7 +49,7 @@ For beginners, the biggest challenge is not memorizing Django commands, but unde
   <img alt="Animation of the demo in three steps: in the Habilidades (skills) section, the Django chip shows 3 projects; after the click, the Projetos (projects) section reads &quot;Mostrando 3 projetos com Django&quot; (showing 3 projects with Django), with the &quot;Limpar filtro&quot; (clear filter) button; last, a card's &quot;Como foi feito&quot; (how it was built) panel open, with problem, role, technical decision and result" src="assets/portfolio-django-filtro-de-habilidades-en.webp">
 </picture>
 
-_The live demo in three steps: the Django chip filters the projects and the case study opens on the card itself. The caption bar, the ring on what is about to be clicked and the frame timing were composed by a script._
+_The live demo in three steps: the Django chip filters the projects and the case study opens on the card itself._
 
 9. **Brand Generated from the Name:** the logo, the favicon and the phone home screen icon come from the initials of the name saved in the Profile. The favicon is an SVG built on the server, and the icon is a PNG drawn by Pillow with the project's own font: whoever clones the template gets their own brand without editing any image.
 10. **Slugs in Categories:** each `CategoriaProjeto` (project category) has a unique *Slug* (e.g. `web`, `api`), a short, readable identifier. The projects section filter uses that value to show and hide the cards without reloading the page.
