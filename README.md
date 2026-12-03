@@ -1,6 +1,6 @@
 ![Portfólio Dinâmico com Django: página inicial em tema escuro, no navegador do desktop, com selo de disponibilidade, nome, cargo, botões "Ver projetos" e "Entre em contato", números contados dos dados e a foto do perfil; ao lado, no celular, o cartão de um projeto com a capa, as tecnologias e os botões "Ver online" e "Código"](assets/portfolio-django-home-desktop-e-celular.webp)
 
-# 🌊 Portfólio Dinâmico com Django | Template Educativo para Portfólios
+# <img align="absmiddle" alt="Logotipo do Portfólio Dinâmico: as iniciais PD num quadrado com borda" src="assets/portfolio-django-icon.svg" width="30"> Portfólio Dinâmico
 
 **Português (Brasil)** · [English](README.en.md)
 
