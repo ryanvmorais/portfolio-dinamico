@@ -56,7 +56,7 @@ uv.lock                # Lock único gerado por `uv lock` — todo o grafo pinad
 .env.example           # Template documentado de variáveis de ambiente (commitado no repo)
 django_cache/          # Cache em arquivo do rate limit (gitignored)
 media/                 # Uploads do Admin (gitignored)
-assets/                # Capa dos READMEs (portfolio-django-home-desktop-e-celular.webp)
+assets/                # Imagens dos READMEs: a capa, o ícone do título e a animação do filtro de habilidades, com a tela parada (pt e en)
 README.en.md           # README em inglês (repo público é bilíngue): mesmas seções do README.md, na mesma ordem
 CONTRIBUTING.md        # Guia de contribuição
 SECURITY.md            # Política de segurança: relato privado pelos avisos do GitHub, prazos e escopo
