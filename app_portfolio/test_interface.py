@@ -704,9 +704,19 @@ class TestAvisos:
         assert "xis.setAttribute('aria-hidden', 'true')" in JS
 
     def test_botao_de_fechar_fica_no_canto_superior(self) -> None:
-        """No aviso de várias linhas, o × fica no topo, não no meio da caixa."""
-        assert "align-self: flex-start" in _regra(CSS, ".notification__close")
+        """O × fica preso ao canto da caixa; no fluxo do texto, seguia o fim da frase."""
+        fechar = _regra(CSS, ".notification__close")
+        assert "position: absolute" in fechar
+        assert "top: 0" in fechar and "right: 0" in fechar
+        aviso = _regra(CSS, ".notification")
+        assert "position: relative" in aviso
+        # O texto não passa por baixo do botão: a direita reserva os 2,75rem dele
+        assert "padding-right: calc(2.75rem + var(--spacing-sm))" in aviso
         assert "fechar.setAttribute('aria-label', 'Fechar aviso')" in JS
+
+    def test_aviso_curto_fica_do_tamanho_do_texto(self) -> None:
+        """O aviso curto numa faixa da largura do formulário ficava quase vazio."""
+        assert "align-items: flex-start" in _regra(CSS, ".notifications")
 
     def test_avisos_ficam_logo_abaixo_do_botao_de_enviar(self, client) -> None:
         """Issue #123: a região fica no formulário, depois do botão de enviar."""
@@ -721,7 +731,9 @@ class TestAvisos:
         """Issue #123: fixo no canto da tela, o aviso cobria o botão de enviar."""
         for seletor in (".notifications", ".notification"):
             regra = _regra(CSS, seletor)
-            assert "position:" not in regra and "z-index:" not in regra, seletor
+            assert "position: fixed" not in regra, seletor
+            assert "position: absolute" not in regra, seletor
+            assert "z-index:" not in regra, seletor
 
     def test_envio_sem_javascript_volta_ao_aviso(self, client) -> None:
         """A âncora do action traz a página de volta à região depois do redirect."""

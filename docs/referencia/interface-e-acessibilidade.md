@@ -68,7 +68,10 @@ que ficaram, e que um ajuste "inofensivo" desfaria:
   até ser fechado; o de link (modo demonstração, spec 005) também. A região
   `.notifications` (`role="status"`, `id="avisos"`) sai **sempre** no formulário,
   vazia sem mensagem: criada junto com o aviso, o NVDA não a anunciava. O "×" do
-  botão de fechar é `aria-hidden` e fica no canto superior direito.
+  botão de fechar é `aria-hidden` e fica preso ao canto superior direito da caixa
+  (`position: absolute`, com a direita do aviso reservada para ele); no fluxo do
+  texto, ele seguia o fim da frase. Cada aviso tem o tamanho do texto, até a
+  largura do formulário: o curto não vira uma faixa vazia.
 - **Posição dos avisos:** dentro do formulário, logo **abaixo** do botão de enviar,
   nunca fixa na tela. Fixa no canto, cobria o botão (WCAG 2.4.11); acima dele,
   empurrava o botão para baixo do clique e o puxava de volta quando o aviso de
