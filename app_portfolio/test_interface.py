@@ -58,6 +58,11 @@ JS = (RAIZ / "static/js/main.js").read_text(encoding="utf-8")
 # Mesmo piso do CSS para texto normal (WCAG 2.2, critério 1.4.3)
 CONTRASTE_MINIMO = 4.5
 
+# Declaração que apaga o contorno de foco. O alto contraste do Windows só pinta
+# contorno e borda, então um campo sem contorno perde o anel nesse modo; o
+# "outline-offset: 0" não casa (o hífen vem antes dos dois-pontos).
+SEM_CONTORNO = re.compile(r"outline\s*:\s*(?:none|0(?:px)?)\s*[;!}]")
+
 # Corpo mínimo de um envio válido do formulário de contato
 ENVIO_VALIDO = {
     "nome": "Visitante",
@@ -357,11 +362,27 @@ class TestMenuDoCelular:
         assert "outline: 2px solid var(--color-accent)" in _regra(CSS, ":focus-visible")
         assert "keyboard-nav" not in JS
 
-    def test_outline_none_so_nos_campos_com_anel_proprio(self) -> None:
-        """O único outline: none é o do campo, que troca por borda e sombra."""
+    def test_padrao_sem_contorno_acusa_cada_forma_de_apagar_o_anel(self) -> None:
+        """O padrão casa com none e 0 (com e sem espaço) e não casa com os quase-acertos."""
+        for apaga in ("outline: none;", "outline:none}", "outline: 0;", "outline:0px;"):
+            assert SEM_CONTORNO.search(apaga), apaga
+        for mantem in (
+            "outline: 2px solid transparent;",
+            "outline-offset: 0;",
+            "outline: 0.125rem solid;",
+        ):
+            assert not SEM_CONTORNO.search(mantem), mantem
+
+    def test_nenhuma_regra_apaga_o_contorno_de_foco(self) -> None:
+        """Nenhuma regra do CSS apaga o contorno, que o alto contraste usa como anel."""
+        assert ":focus" in CSS  # pré-condição: o arquivo tem regras de foco
+        assert SEM_CONTORNO.findall(CSS) == []
+
+    def test_campos_tem_contorno_que_o_alto_contraste_pinta(self) -> None:
+        """O campo focado troca a borda e guarda um contorno transparente de 2 px."""
         regra = _regra(CSS, ".form__input:focus,\n.form__textarea:focus")
-        assert "outline: none" in regra and "box-shadow" in regra
-        assert CSS.count("outline: none") == 1
+        assert "outline: 2px solid transparent;" in regra
+        assert "border-color: var(--color-accent);" in regra
 
 
 # ---------------------------------------------------------------------------
