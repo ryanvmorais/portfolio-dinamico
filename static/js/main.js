@@ -521,7 +521,7 @@
             const textoOriginal = botaoEnviar.innerHTML;
 
             botaoEnviar.disabled = true;
-            botaoEnviar.innerHTML = '<span>Enviando...</span>';
+            botaoEnviar.innerHTML = '<span>Enviando…</span>';
 
             fetch(this.action || window.location.href, {
                 method: 'POST',
