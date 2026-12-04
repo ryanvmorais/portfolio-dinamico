@@ -512,6 +512,14 @@
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            // O botão fica com aria-disabled durante o envio, nunca com
+            // disabled: desabilitar o botão em foco joga o foco para o <body>,
+            // e o leitor de tela perde o lugar. O envio repetido para aqui.
+            const botaoEnviar = this.querySelector('button[type="submit"]');
+            if (botaoEnviar.getAttribute('aria-disabled') === 'true') {
+                return;
+            }
+
             // 1. Validação básica no navegador, antes do fetch
             const obrigatorios = this.querySelectorAll('input[required], textarea[required]');
             const tudoPreenchido = [...obrigatorios].every((campo) => campo.value.trim());
@@ -522,10 +530,9 @@
 
             // 2. Envio
             const dadosDoFormulario = new FormData(this);
-            const botaoEnviar = this.querySelector('button[type="submit"]');
             const textoOriginal = botaoEnviar.innerHTML;
 
-            botaoEnviar.disabled = true;
+            botaoEnviar.setAttribute('aria-disabled', 'true');
             botaoEnviar.innerHTML = '<span>Enviando…</span>';
 
             fetch(this.action || window.location.href, {
@@ -556,7 +563,7 @@
                     mostrarNotificacao('Erro ao conectar com o servidor.', 'error');
                 })
                 .finally(() => {
-                    botaoEnviar.disabled = false;
+                    botaoEnviar.removeAttribute('aria-disabled');
                     botaoEnviar.innerHTML = textoOriginal;
                 });
         });

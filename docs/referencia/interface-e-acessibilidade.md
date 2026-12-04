@@ -77,6 +77,9 @@ que ficaram, e que um ajuste "inofensivo" desfaria:
   botão "voltar ao topo" livre. Sem JavaScript, o `action="#avisos"` traz a página
   de volta ao aviso depois do redirect. No alto contraste, a borda transparente
   vira o contorno do aviso.
+- **Botão de enviar durante o envio:** `aria-disabled="true"`, nunca `disabled`.
+  Desabilitar o botão em foco joga o foco para o `<body>` e o leitor de tela perde
+  o lugar; o guarda no começo do `submit` barra o segundo envio.
 - **Movimento reduzido:** o bloco `prefers-reduced-motion` é o **último** do
   `styles.css` (depois do `forced-colors`) e a rolagem do JS passa por
   `comportamentoDeRolagem()`. Nada de

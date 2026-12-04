@@ -320,6 +320,18 @@ class TestFeedbackDoFormulario:
         assert re.search(r"\}\s*else\s*\{\s*mostrarNotificacao\(", JS)
         assert "dados.message" in JS
 
+    def test_botao_de_enviar_fica_com_o_foco_durante_o_envio(self) -> None:
+        """Desabilitar o botão em foco jogava o foco no <body>; o envio usa aria-disabled."""
+        assert "botaoEnviar.setAttribute('aria-disabled', 'true')" in JS
+        assert "botaoEnviar.removeAttribute('aria-disabled')" in JS
+        assert "botaoEnviar.disabled" not in JS
+
+    def test_envio_repetido_para_antes_do_fetch(self) -> None:
+        """Sem o disabled, o guarda do aria-disabled barra o segundo envio."""
+        guarda = "if (botaoEnviar.getAttribute('aria-disabled') === 'true') {"
+        assert guarda in JS
+        assert JS.index(guarda) < JS.index("fetch(")
+
 
 # ---------------------------------------------------------------------------
 # RF-04 — Menu do celular e foco por teclado
