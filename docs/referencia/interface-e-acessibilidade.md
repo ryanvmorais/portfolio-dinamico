@@ -37,7 +37,9 @@ que ficaram, e que um ajuste "inofensivo" desfaria:
   os filtros esconderem o card: sem ele, o `display: flex` vence o `hidden`.
 - **Alto contraste:** chips, selo, filtros e monograma têm
   borda, reforçada no bloco `forced-colors: active`; o que está marcado usa
-  `Highlight`.
+  `Highlight`. Os campos do formulário trocam a borda no foco e guardam um
+  `outline: 2px solid transparent`, invisível no tema do site e pintado pelo
+  alto contraste: nenhuma regra usa `outline: none` (o `test_interface.py` acusa).
 - **Rodapé:** frase da `bio_curta` e só GitHub e LinkedIn do perfil; sem os dois,
   o bloco de redes some. No celular as colunas empilham à esquerda, e a linha de
   direitos autorais segue centralizada.
