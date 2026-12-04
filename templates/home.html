@@ -320,7 +320,7 @@
                         </div>
                     </div>
                     
-                    <form class="contact__form" id="contact-form" action="" method="POST">
+                    <form class="contact__form" id="contact-form" action="#avisos" method="POST">
                         {% csrf_token %} {# Proteção obrigatória do Django contra ataques maliciosos #}
                         
                         {# HONEYPOT: campo invisível, escondido pela classe do styles.css (a CSP não aceita style=). Se um robô preencher, o Django ignora o envio #}
@@ -364,6 +364,19 @@
                             <span>Enviar Mensagem</span>
                             <img src="{% static 'icons/send.svg' %}" alt="" aria-hidden="true" width="20" height="20">
                         </button>
+
+                        {% comment %}
+                        AVISOS DO ENVIO, logo abaixo do botão (issue #123): fixos no canto da tela, cobriam o botão. O fluxo sem JavaScript (POST comum) usa as mesmas classes dos avisos que o main.js cria no fluxo AJAX (spec 004, RF-03), e a âncora #avisos do action traz o visitante de volta até aqui depois do redirect.
+                        A classe sai de level_tag, não de tags: com extra_tags, tags vira "demo info" e quebraria a classe BEM. O "demo" marca o aviso do modo demonstração, que ganha o link do repositório (spec 005, ADR-03).
+                        A região role="status" existe sempre, mesmo vazia: o leitor de tela só anuncia o que muda numa região viva que já estava na página, e o main.js põe nela os avisos do fluxo AJAX.
+                        {% endcomment %}
+                        <div class="notifications" id="avisos" role="status">
+                            {% for message in messages %}
+                            <div class="notification notification--{{ message.level_tag }}">
+                                <span class="notification__message">{{ message }}{% if "demo" in message.extra_tags %} <a href="{{ url_repositorio }}" class="notification__link" target="_blank" rel="noopener">{{ texto_link_demonstracao }}</a>.{% endif %}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
                     </form>
                 </div>
             </div>

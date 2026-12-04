@@ -101,7 +101,8 @@ ordem:
    fluxos dizem a mesma frase (`MENSAGEM_ENVIADO`, `MENSAGEM_LIMITE_ENVIO`,
    `MENSAGEM_DADOS_INVALIDOS`, `MENSAGEM_FALHA_ENVIO`, em `views.py`): o
    `main.js` mostra o `message` de toda resposta que não seja sucesso, e o
-   `base.html` mostra as `messages` no mesmo componente `.notification`.
+   `home.html` mostra as `messages` no mesmo componente `.notification`, na
+   região logo abaixo do botão de enviar.
 
 > ⚠️ **Não regredir:** os testes desta feature (`app_portfolio/tests.py`)
 > dependem da fixture autouse `disable_real_email`, que troca o mailer

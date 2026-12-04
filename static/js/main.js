@@ -422,6 +422,8 @@
     // fica até ser fechado. O visual está em .notification, no styles.css (RF-03).
     // O aviso com link (o do modo demonstração, spec 005) também fica até ser
     // fechado: quem quer seguir o link precisa de tempo (ADR-05, WCAG 2.2.1).
+    // A região mora no formulário, logo abaixo do botão de enviar (issue #123):
+    // o home.html já a traz vazia, e a criação aqui é só a reserva.
     // -----------------------------------------------------------------------
     function obterContainerDeAvisos() {
         let container = document.querySelector('.notifications');
@@ -429,14 +431,14 @@
             container = document.createElement('div');
             container.className = 'notifications';
             container.setAttribute('role', 'status');
-            document.body.appendChild(container);
+            contactForm.append(container);
         }
         return container;
     }
 
     function fecharNotificacao(aviso) {
         aviso.classList.add('notification--leaving');
-        // 300 ms = duração de slideOutRight no CSS
+        // 300 ms = duração de sumirAviso no CSS
         setTimeout(() => aviso.remove(), 300);
     }
 
@@ -480,6 +482,9 @@
 
         aviso.append(texto, fechar);
         container.appendChild(aviso);
+        // O aviso longo da demonstração passa de 200 px no celular e nasceria
+        // abaixo da dobra; 'nearest' só rola o que falta para ele caber.
+        aviso.scrollIntoView({ block: 'nearest', behavior: comportamentoDeRolagem() });
 
         if (tipo !== 'error' && !link) {
             setTimeout(() => {
