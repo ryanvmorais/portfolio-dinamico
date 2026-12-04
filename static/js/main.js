@@ -422,6 +422,8 @@
     // fica até ser fechado. O visual está em .notification, no styles.css (RF-03).
     // O aviso com link (o do modo demonstração, spec 005) também fica até ser
     // fechado: quem quer seguir o link precisa de tempo (ADR-05, WCAG 2.2.1).
+    // A região mora no formulário, logo abaixo do botão de enviar (issue #123):
+    // o home.html já a traz vazia, e a criação aqui é só a reserva.
     // -----------------------------------------------------------------------
     function obterContainerDeAvisos() {
         let container = document.querySelector('.notifications');
@@ -429,14 +431,14 @@
             container = document.createElement('div');
             container.className = 'notifications';
             container.setAttribute('role', 'status');
-            document.body.appendChild(container);
+            contactForm.append(container);
         }
         return container;
     }
 
     function fecharNotificacao(aviso) {
         aviso.classList.add('notification--leaving');
-        // 300 ms = duração de slideOutRight no CSS
+        // 300 ms = duração de sumirAviso no CSS
         setTimeout(() => aviso.remove(), 300);
     }
 
@@ -480,6 +482,9 @@
 
         aviso.append(texto, fechar);
         container.appendChild(aviso);
+        // O aviso longo da demonstração passa de 200 px no celular e nasceria
+        // abaixo da dobra; 'nearest' só rola o que falta para ele caber.
+        aviso.scrollIntoView({ block: 'nearest', behavior: comportamentoDeRolagem() });
 
         if (tipo !== 'error' && !link) {
             setTimeout(() => {
@@ -507,6 +512,14 @@
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            // O botão fica com aria-disabled durante o envio, nunca com
+            // disabled: desabilitar o botão em foco joga o foco para o <body>,
+            // e o leitor de tela perde o lugar. O envio repetido para aqui.
+            const botaoEnviar = this.querySelector('button[type="submit"]');
+            if (botaoEnviar.getAttribute('aria-disabled') === 'true') {
+                return;
+            }
+
             // 1. Validação básica no navegador, antes do fetch
             const obrigatorios = this.querySelectorAll('input[required], textarea[required]');
             const tudoPreenchido = [...obrigatorios].every((campo) => campo.value.trim());
@@ -517,10 +530,9 @@
 
             // 2. Envio
             const dadosDoFormulario = new FormData(this);
-            const botaoEnviar = this.querySelector('button[type="submit"]');
             const textoOriginal = botaoEnviar.innerHTML;
 
-            botaoEnviar.disabled = true;
+            botaoEnviar.setAttribute('aria-disabled', 'true');
             botaoEnviar.innerHTML = '<span>Enviando…</span>';
 
             fetch(this.action || window.location.href, {
@@ -551,7 +563,7 @@
                     mostrarNotificacao('Erro ao conectar com o servidor.', 'error');
                 })
                 .finally(() => {
-                    botaoEnviar.disabled = false;
+                    botaoEnviar.removeAttribute('aria-disabled');
                     botaoEnviar.innerHTML = textoOriginal;
                 });
         });

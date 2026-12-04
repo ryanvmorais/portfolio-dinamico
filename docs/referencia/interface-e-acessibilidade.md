@@ -64,11 +64,25 @@ que ficaram, e que um ajuste "inofensivo" desfaria:
 - **Contraste:** o texto de apoio usa `--color-gray-400` (#8393aa, 4,67:1 no pior
   fundo). `--color-gray-500` é só cor de borda, nunca de texto.
 - **Avisos:** um componente só, `.notification`, para o `main.js` (AJAX) e para as
-  `messages` do `base.html` (sem JavaScript). O de erro leva `role="alert"` e fica
+  `messages` do `home.html` (sem JavaScript). O de erro leva `role="alert"` e fica
   até ser fechado; o de link (modo demonstração, spec 005) também. A região
-  `.notifications` (`role="status"`) sai **sempre** no `base.html`, vazia sem
-  mensagem: criada junto com o aviso, o NVDA não a anunciava. O "×" do botão de
-  fechar é `aria-hidden` e fica no canto superior direito.
+  `.notifications` (`role="status"`, `id="avisos"`) sai **sempre** no formulário,
+  vazia sem mensagem: criada junto com o aviso, o NVDA não a anunciava. O "×" do
+  botão de fechar é `aria-hidden` e fica preso ao canto superior direito da caixa
+  (`position: absolute`, com a direita do aviso reservada para ele); no fluxo do
+  texto, ele seguia o fim da frase. Cada aviso tem o tamanho do texto, até a
+  largura do formulário: o curto não vira uma faixa vazia.
+- **Posição dos avisos:** dentro do formulário, logo **abaixo** do botão de enviar,
+  nunca fixa na tela. Fixa no canto, cobria o botão (WCAG 2.4.11); acima dele,
+  empurrava o botão para baixo do clique e o puxava de volta quando o aviso de
+  sucesso sumia. O `mostrarNotificacao()` rola o que falta para o aviso caber
+  (`block: 'nearest'`), e a `scroll-margin-bottom` do `.notification` deixa o
+  botão "voltar ao topo" livre. Sem JavaScript, o `action="#avisos"` traz a página
+  de volta ao aviso depois do redirect. No alto contraste, a borda transparente
+  vira o contorno do aviso.
+- **Botão de enviar durante o envio:** `aria-disabled="true"`, nunca `disabled`.
+  Desabilitar o botão em foco joga o foco para o `<body>` e o leitor de tela perde
+  o lugar; o guarda no começo do `submit` barra o segundo envio.
 - **Movimento reduzido:** o bloco `prefers-reduced-motion` é o **último** do
   `styles.css` (depois do `forced-colors`) e a rolagem do JS passa por
   `comportamentoDeRolagem()`. Nada de

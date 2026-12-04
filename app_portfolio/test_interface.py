@@ -320,6 +320,18 @@ class TestFeedbackDoFormulario:
         assert re.search(r"\}\s*else\s*\{\s*mostrarNotificacao\(", JS)
         assert "dados.message" in JS
 
+    def test_botao_de_enviar_fica_com_o_foco_durante_o_envio(self) -> None:
+        """Desabilitar o botão em foco jogava o foco no <body>; o envio usa aria-disabled."""
+        assert "botaoEnviar.setAttribute('aria-disabled', 'true')" in JS
+        assert "botaoEnviar.removeAttribute('aria-disabled')" in JS
+        assert "botaoEnviar.disabled" not in JS
+
+    def test_envio_repetido_para_antes_do_fetch(self) -> None:
+        """Sem o disabled, o guarda do aria-disabled barra o segundo envio."""
+        guarda = "if (botaoEnviar.getAttribute('aria-disabled') === 'true') {"
+        assert guarda in JS
+        assert JS.index(guarda) < JS.index("fetch(")
+
 
 # ---------------------------------------------------------------------------
 # RF-04 — Menu do celular e foco por teclado
@@ -678,21 +690,72 @@ class TestAvisos:
     def test_aviso_de_erro_do_servidor_e_uma_regiao_viva(self, client) -> None:
         """No fluxo HTML o aviso vem dentro de uma região role=status."""
         html = client.post(reverse("home"), {**ENVIO_VALIDO, "email": "x"}).content
-        assert 'class="notifications" role="status"' in html.decode("utf-8")
+        assert 'class="notifications" id="avisos" role="status"' in html.decode("utf-8")
 
     def test_regiao_viva_ja_existe_antes_do_primeiro_aviso(self, client) -> None:
         """A região vem vazia no HTML: criada junto com o aviso, o NVDA não a anunciava."""
         html = _home(client)
-        assert re.search(r'class="notifications" role="status">\s*</div>', html)
+        assert re.search(
+            r'class="notifications" id="avisos" role="status">\s*</div>', html
+        )
 
     def test_xis_do_botao_de_fechar_fica_fora_do_anuncio(self) -> None:
         """O "×" é aria-hidden; o nome do botão vem do aria-label."""
         assert "xis.setAttribute('aria-hidden', 'true')" in JS
 
     def test_botao_de_fechar_fica_no_canto_superior(self) -> None:
-        """No aviso de várias linhas, o × fica no topo, não no meio da caixa."""
-        assert "align-self: flex-start" in _regra(CSS, ".notification__close")
+        """O × fica preso ao canto da caixa; no fluxo do texto, seguia o fim da frase."""
+        fechar = _regra(CSS, ".notification__close")
+        assert "position: absolute" in fechar
+        assert "top: 0" in fechar and "right: 0" in fechar
+        aviso = _regra(CSS, ".notification")
+        assert "position: relative" in aviso
+        # O texto não passa por baixo do botão: a direita reserva os 2,75rem dele
+        assert "padding-right: calc(2.75rem + var(--spacing-sm))" in aviso
         assert "fechar.setAttribute('aria-label', 'Fechar aviso')" in JS
+
+    def test_aviso_curto_fica_do_tamanho_do_texto(self) -> None:
+        """O aviso curto numa faixa da largura do formulário ficava quase vazio."""
+        assert "align-items: flex-start" in _regra(CSS, ".notifications")
+
+    def test_avisos_ficam_logo_abaixo_do_botao_de_enviar(self, client) -> None:
+        """Issue #123: a região fica no formulário, depois do botão de enviar."""
+        html = _home(client)
+        inicio = html.index('id="contact-form"')
+        formulario = html[inicio : html.index("</form>", inicio)]
+        assert formulario.index('type="submit"') < formulario.index(
+            'class="notifications"'
+        )
+
+    def test_aviso_nao_flutua_sobre_a_pagina(self) -> None:
+        """Issue #123: fixo no canto da tela, o aviso cobria o botão de enviar."""
+        for seletor in (".notifications", ".notification"):
+            regra = _regra(CSS, seletor)
+            assert "position: fixed" not in regra, seletor
+            assert "position: absolute" not in regra, seletor
+            assert "z-index:" not in regra, seletor
+
+    def test_envio_sem_javascript_volta_ao_aviso(self, client) -> None:
+        """A âncora do action traz a página de volta à região depois do redirect."""
+        html = _home(client)
+        assert 'action="#avisos"' in html
+        assert 'id="avisos" role="status"' in html
+
+    def test_aviso_rola_para_a_tela_sem_ficar_sob_o_botao_de_topo(self) -> None:
+        """O aviso longo nasce fora da tela no celular; a margem livra o botão de topo."""
+        rolagem = (
+            "aviso.scrollIntoView({ block: 'nearest', "
+            "behavior: comportamentoDeRolagem() })"
+        )
+        assert rolagem in JS
+        margem = (
+            "scroll-margin-bottom: calc(var(--spacing-xl) + 3rem + var(--spacing-md))"
+        )
+        assert margem in _regra(CSS, ".notification")
+
+    def test_aviso_tem_contorno_no_alto_contraste(self) -> None:
+        """A borda transparente vira contorno quando o alto contraste apaga o fundo."""
+        assert "border: 1px solid transparent" in _regra(CSS, ".notification")
 
 
 # ---------------------------------------------------------------------------
@@ -1359,10 +1422,6 @@ class TestModoDemonstracaoNaInterface:
         """RF-05: variante informativa própria; o link se distingue sem a cor."""
         assert "var(--color-info)" in _regra(CSS, ".notification--info")
         assert "text-decoration: underline" in _regra(CSS, ".notification__link")
-
-    def test_aviso_longo_nao_ocupa_a_largura_do_desktop(self) -> None:
-        """O contêiner dos avisos tem teto de 28rem (antes: a tela inteira a 1280 px)."""
-        assert "max-width: min(28rem," in _regra(CSS, ".notifications")
 
     def test_contraste_do_aviso_do_envio(self) -> None:
         """RNF-02: texto e link brancos sobre o azul do aviso passam do AA."""

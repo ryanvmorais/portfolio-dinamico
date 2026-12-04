@@ -1444,33 +1444,41 @@ button.chip:hover {
 /* ========================================
    Notifications
    ======================================== */
-/* Avisos do formulário de contato. main.js (mostrarNotificacao) cria o contêiner e
-   os avisos do fluxo AJAX; o bloco de mensagens do base.html usa as mesmas classes
-   no fluxo HTML tradicional (spec 004, RF-03, RF-06). O contêiner é uma região
-   role="status": o leitor de tela anuncia o aviso. */
+/* Avisos do formulário de contato. main.js (mostrarNotificacao) cria os avisos do
+   fluxo AJAX; o bloco de mensagens do home.html usa as mesmas classes no fluxo
+   HTML tradicional (spec 004, RF-03, RF-06). O contêiner é uma região
+   role="status": o leitor de tela anuncia o aviso. Fica dentro do formulário,
+   logo abaixo do botão de enviar: fixo no canto da tela, cobria o botão
+   (WCAG 2.4.11), e acima dele empurrava o botão para baixo do clique. */
+/* align-items: flex-start deixa cada aviso do tamanho do texto: o curto
+   ("Mensagem enviada!") não vira uma faixa vazia da largura do formulário, e o
+   longo quebra linha nessa largura. */
 .notifications {
-    position: fixed;
-    right: var(--spacing-lg);
-    bottom: 6.25rem;
-    z-index: 10000;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-sm);
-    /* Teto de 28rem: o aviso longo do modo demonstração (spec 005) se esticava
-       pela largura da tela no desktop; no celular vale a folga das bordas */
-    max-width: min(28rem, calc(100vw - 2 * var(--spacing-lg)));
 }
 
+/* A borda transparente some no tema do site e vira contorno no alto contraste,
+   que apaga o fundo colorido. A margem de rolagem é a altura do botão "voltar
+   ao topo" (3rem) mais a distância dele à borda e uma folga: mostrarNotificacao()
+   rola o aviso para a tela e ele para acima do botão, sem ficar por baixo.
+   O padding da direita reserva a área do botão de fechar, preso ao canto. */
 .notification {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    margin-top: var(--spacing-lg);
     padding: var(--spacing-md) var(--spacing-lg);
+    padding-right: calc(2.75rem + var(--spacing-sm));
     background: var(--color-info);
     color: var(--color-white);
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    animation: slideInRight 0.3s ease;
+    scroll-margin-bottom: calc(var(--spacing-xl) + 3rem + var(--spacing-md));
+    animation: fadeInUp 0.3s ease;
 }
 
 .notification--success {
@@ -1501,18 +1509,18 @@ button.chip:hover {
     overflow-wrap: anywhere;
 }
 
-/* Botão de fechar com área de toque de 44px; a margem negativa devolve o espaço
-   que a área maior ocupa, para o aviso não crescer. Fica no canto superior
-   direito: centralizado, sumia no meio do aviso de várias linhas */
+/* Botão de fechar com área de toque de 44px, preso ao canto superior direito
+   da caixa: no fluxo do texto, ele seguia o fim da frase e ficava no meio do
+   aviso curto. O "×" fica à mesma distância do topo e da direita. */
 .notification__close {
-    align-self: flex-start;
+    position: absolute;
+    top: 0;
+    right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
-    margin: -0.5rem -0.75rem -0.5rem 0;
     color: inherit;
     font-size: var(--fs-2xl);
     line-height: 1;
@@ -1520,31 +1528,20 @@ button.chip:hover {
 
 /* .notification--leaving é aplicada por fecharNotificacao() em main.js */
 .notification--leaving {
-    animation: slideOutRight 0.3s ease forwards;
+    animation: sumirAviso 0.3s ease forwards;
 }
 
 /* ========================================
    Animations
    ======================================== */
-@keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(100px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideOutRight {
+/* Saída do aviso: só esmaece. Dentro do formulário, deslizar para o lado
+   passaria da borda do cartão e criaria rolagem lateral no celular. */
+@keyframes sumirAviso {
     from {
         opacity: 1;
-        transform: translateX(0);
     }
     to {
         opacity: 0;
-        transform: translateX(100px);
     }
 }
 
