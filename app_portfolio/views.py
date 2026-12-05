@@ -203,9 +203,9 @@ def home(request: HttpRequest) -> HttpResponse:
             # que a primeira gravasse o bloqueio (race condition, CWE-362). A
             # reserva só é atômica porque o backend do projeto trava o add()
             # (app_portfolio/cache.py): o do FileBasedCache puro não trava.
-            user_ip = request.META.get("REMOTE_ADDR")
-            cache_key = f"contact_limit_{user_ip}"
-            if not cache.add(cache_key, True, 600):
+            ip_do_visitante = request.META.get("REMOTE_ADDR")
+            chave_do_cache = f"contact_limit_{ip_do_visitante}"
+            if not cache.add(chave_do_cache, True, 600):
                 if request.headers.get("x-requested-with") == "XMLHttpRequest":
                     return JsonResponse(
                         {"status": "error", "message": MENSAGEM_LIMITE_ENVIO},
@@ -271,7 +271,7 @@ def home(request: HttpRequest) -> HttpResponse:
             messages.error(request, MENSAGEM_DADOS_INVALIDOS)
 
     # --- 3. CONTEXTO PARA O TEMPLATE ---
-    context = {
+    contexto = {
         "perfil": perfil,
         # Monograma do logo e versão dos ícones gerados (spec 008, RF-16).
         "iniciais": calcular_iniciais(perfil.nome if perfil else None),
@@ -290,7 +290,7 @@ def home(request: HttpRequest) -> HttpResponse:
         "metadados": montar_metadados(request, perfil),
     }
 
-    return render(request, "home.html", context)
+    return render(request, "home.html", contexto)
 
 
 # ---------------------------------------------------------------------------

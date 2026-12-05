@@ -41,18 +41,13 @@ dev = [
     "pip-audit>=2.10.1",
 ]
 
+# --- Ambiente (uv) ---
 [tool.uv]
 # Aplicação Django (não é uma lib a ser empacotada/instalada como pacote).
 package = false
 # Resolve só pacotes publicados há 7+ dias — janela de quarentena contra
 # versões maliciosas/instáveis recém-publicadas (supply chain).
 exclude-newer = "7 days"
-
-# --- Formatador ---
-[tool.black]
-line-length = 88
-target-version = ["py312"]
-extend-exclude = "migrations|\\.venv"
 
 # --- Linter (substitui o flake8 + isort, lê o pyproject nativamente) ---
 [tool.ruff]
@@ -77,22 +72,11 @@ ignore = [
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
 convention = "google"
 
-# --- Testes ---
-[tool.pytest]
-DJANGO_SETTINGS_MODULE = "portfolio.settings"
-python_files = ["tests.py", "test_*.py", "*_tests.py"]
-pythonpath = ["."]
-# strict liga strict_config, strict_markers, strict_xfail e strict_parametrization_ids.
-strict = true
-addopts = ["-ra", "--durations=15"]  # os 15 mais lentos fecham toda rodada
-# Aviso vira falha. O "No directory at: staticfiles" do WhiteNoise não precisa de
-# exceção: o conftest.py aponta o STATIC_ROOT para uma pasta vazia.
-filterwarnings = ["error"]
-
-# --- Cobertura ---
-[tool.coverage.run]
-source = ["app_portfolio"]
-omit = ["*/migrations/*", "*/tests/*"]
+# --- Formatador ---
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = "migrations|\\.venv"
 
 # --- Type checker ---
 [tool.mypy]
@@ -137,3 +121,20 @@ ignore_missing_imports = true
 
 [tool.django-stubs]
 django_settings_module = "portfolio.settings"
+
+# --- Cobertura ---
+[tool.coverage.run]
+source = ["app_portfolio"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+# --- Testes ---
+[tool.pytest]
+DJANGO_SETTINGS_MODULE = "portfolio.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+pythonpath = ["."]
+# strict liga strict_config, strict_markers, strict_xfail e strict_parametrization_ids.
+strict = true
+addopts = ["-ra", "--durations=15"]  # os 15 mais lentos fecham toda rodada
+# Aviso vira falha. O "No directory at: staticfiles" do WhiteNoise não precisa de
+# exceção: o conftest.py aponta o STATIC_ROOT para uma pasta vazia.
+filterwarnings = ["error"]

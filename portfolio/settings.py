@@ -26,8 +26,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Caminho absoluto do .env: o servidor WSGI não roda a partir da raiz do
 # projeto, então um caminho relativo não acharia o arquivo no deploy.
-env_path = BASE_DIR / ".env"
-load_dotenv(dotenv_path=env_path)
+caminho_env = BASE_DIR / ".env"
+load_dotenv(dotenv_path=caminho_env)
 
 # Pasta dos dados graváveis: banco, mídia enviada pelo Admin e cache do rate
 # limit. Em produção aponta para o volume montado pela plataforma, que sobrevive
@@ -44,7 +44,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # que é o que se precisa saber quando o .env não está onde se esperava.
 if not SECRET_KEY:
     raise ValueError(
-        f"ERRO: A variável SECRET_KEY não foi encontrada no arquivo .env! Caminho verificado: {env_path}"
+        f"ERRO: A variável SECRET_KEY não foi encontrada no arquivo .env! Caminho verificado: {caminho_env}"
     )
 
 # Padrão False (seguro por padrão): só um DEBUG=true explícito no .env liga as
