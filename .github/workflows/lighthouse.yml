@@ -12,7 +12,7 @@
 # muda), na main e à mão (Actions > Lighthouse > Run workflow).
 #
 # O site sobe com dados de demonstração (manage.py semear_dados_demo): um banco vazio
-# daria uma Home sem projetos, habilidades nem estatísticas. As imagens são geradas
+# daria uma Home sem perfil, projetos nem habilidades. As imagens são geradas
 # localmente, então o CI não depende de rede externa.
 #
 # Os números são comparação relativa entre PRs (servidor de desenvolvimento, rede

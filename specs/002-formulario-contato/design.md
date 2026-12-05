@@ -28,7 +28,7 @@ spec 005, ADR-02, pôs o modo demonstração entre os dois).
 | `MensagemContato` | `app_portfolio/models.py` | Persistência; `mensagem` com `MaxLengthValidator(5000)` |
 | `MensagemContatoAdmin` | `app_portfolio/admin.py` | Consulta somente leitura das mensagens recebidas |
 | `bleach.clean` | biblioteca `bleach` | Remove todas as tags HTML do campo `mensagem` |
-| `django.core.cache` (`LocMemCache`; hoje `FileBasedCache`, PR #16) | `portfolio/settings.py` | Armazena a chave `contact_limit_{ip}` do rate limit |
+| `django.core.cache` (`LocMemCache`; depois `FileBasedCache`, PR #16; hoje `CacheArquivoAtomico`, PR #86) | `portfolio/settings.py` | Armazena a chave `contact_limit_{ip}` do rate limit |
 | Template `contact__form` | `templates/home.html` | Honeypot oculto via `display:none`, `{% csrf_token %}` |
 | `contactForm` handler | `static/js/main.js` | Submissão via `fetch` com `X-Requested-With` e `X-CSRFToken` |
 
@@ -100,7 +100,7 @@ Sem rota própria — o formulário faz POST para a própria URL da home
 
 ### ADR-04 — Rate limit em memória (`LocMemCache`), não distribuído
 
-**Superseded by** PR #16: `FileBasedCache`, compartilhado entre os workers do gunicorn; a pasta segue o `DIRETORIO_DADOS` desde a spec 006, ADR-05.
+**Superseded by** PR #16: `FileBasedCache`, compartilhado entre os workers do gunicorn; a pasta segue o `DIRETORIO_DADOS` desde a spec 006, ADR-05. Desde o PR #86, o backend é o `CacheArquivoAtomico` (`app_portfolio/cache.py`), cujo `add()` é atômico entre processos.
 
 - **Decisão:** `CACHES["default"]` usa `LocMemCache`.
 - **Porquê:** deploy de processo único (PythonAnywhere); não há múltiplos
@@ -112,7 +112,7 @@ Sem rota própria — o formulário faz POST para a própria URL da home
 ## 6. Impacto e dependências
 
 - Depende do `EMAIL_BACKEND`/`EMAIL_HOST_*` configurados em
-  `portfolio/settings.py` (spec 003).
+  `portfolio/settings.py` (spec 003; hoje o mailer `default` do `MAILERS`, PR #84).
 - `MaxLengthValidator` novo (`app_portfolio/models.py`) exigiu a migração
   `0022`.
 - `disable_real_email` (fixture de teste) é uma dependência **inversa**: a
@@ -120,7 +120,8 @@ Sem rota própria — o formulário faz POST para a própria URL da home
 
 ## 7. Estratégia de testes
 
-`TestSegurancaContato` cobre, com `EMAIL_BACKEND=locmem` e `MEDIA_ROOT`
+`TestSegurancaContato` cobre, com `EMAIL_BACKEND=locmem` (hoje o mailer `default` do
+`MAILERS` em `locmem`, PR #84) e `MEDIA_ROOT`
 temporário (fixtures autouse): sanitização XSS, bloqueio por rate limit
 (HTML e AJAX/429), honeypot, envio de e-mail bem-sucedido (`mail.outbox`),
 resposta AJAX de sucesso, falha simulada de SMTP (`unittest.mock.patch` em

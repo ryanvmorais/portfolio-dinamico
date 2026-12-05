@@ -26,7 +26,8 @@ uv run pytest
 - [x] `portfolio/settings.py`: constante `URL_REPOSITORIO`. — RF-04, RF-05, ADR-04
 - [x] `portfolio/settings.py` (bloco de e-mail): com `DEBUG` e `EMAIL_USER`
       vazio, backend de console e `EMAIL_HOST_USER = "contato@example.com"`,
-      antes do `DEFAULT_FROM_EMAIL`. — RF-07, ADR-06
+      antes do `DEFAULT_FROM_EMAIL` (hoje o `ENDERECO_CONTATO`, ao lado do
+      `MAILERS`, PR #84). — RF-07, ADR-06
 - [x] `app_portfolio/tests.py`: testes da leitura da chave (ausente, `True`,
       `true`, outro valor) e do backend (console só com `DEBUG=True` e
       `EMAIL_USER` vazio), por `importlib.reload` com o ambiente e o
