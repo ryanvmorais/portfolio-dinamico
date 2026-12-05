@@ -138,9 +138,9 @@ origin: nova feature (auditoria de interface em navegador real)
       acessibilidade; o toque no véu fecha. — RF-25
 - [x] axe-core sem achado e nenhuma violação de CSP, com o menu aberto e fechado; o
       painel desliza por `transform`. — RF-26, RF-27
-- [x] Portão da etapa: servidor, navegador e banco temporário encerrados; resultados em
-      "Notas de implementação do adendo" — encerrados; axe-core sem achado novo (os dois
-      de boas práticas com o menu aberto vêm de antes do adendo), CSP sem violação.
+- [x] Portão da etapa: resultados em "Notas de implementação do adendo"; axe-core
+      sem achado novo (os dois de boas práticas com o menu aberto vêm de antes do
+      adendo), CSP sem violação.
 
 ## Etapa 10 — Documentação e fechamento
 

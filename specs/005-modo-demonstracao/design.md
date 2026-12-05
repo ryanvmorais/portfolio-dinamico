@@ -88,9 +88,9 @@ Duas chaves novas: `modo_demonstracao` (`bool`) e `url_repositorio` (`str`).
 O `base.html` só é estendido pela `home.html` (as páginas de erro usam o
 `erro.html`), então o contexto da view chega aos dois templates.
 
-### Interface (mockup aprovado)
+### Interface
 
-Aprovada a alternativa "aviso no topo do formulário", a 390 e a 1280 px, com
+O aviso fica no topo do formulário, a 390 e a 1280 px, com
 os tokens e medidas reais do `styles.css`:
 
 - **Aviso fixo** (`.contact__aviso`, um `<p>` antes do primeiro `.form__group`):
@@ -108,7 +108,7 @@ os tokens e medidas reais do `styles.css`:
   dentro? [Clone ou baixe o código no GitHub]."
 
 As capturas da tela real (390 e 1280 px, modo ligado, antes e depois do envio)
-entram nesta pasta na implementação, em WebP.
+servem à conferência e não ficam versionadas (desvio 8).
 
 ## 5. Decisões técnicas (ADRs)
 

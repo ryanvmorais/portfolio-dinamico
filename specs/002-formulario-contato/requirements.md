@@ -134,5 +134,6 @@ limitado/pago em muitos provedores), e sem exigir CAPTCHA de terceiros.
 ## 7. Limites conhecidos
 
 - O rate limit é por `REMOTE_ADDR` puro, sem suporte a `X-Forwarded-For` —
-  correto para o modelo de deploy atual (PythonAnywhere expõe o IP real do
-  visitante), mas quebraria atrás de um proxy que não repassa o IP original.
+  correto para o deploy da época (na escrita desta spec, o PythonAnywhere expunha
+  o IP real do visitante; a spec 006 levou a demo para a Railway), mas quebraria
+  atrás de um proxy que não repassa o IP original.

@@ -178,7 +178,7 @@ Admin, depois do deploy.
 ## Etapa 7 — Conferência no navegador e fechamento
 
 - [x] Ambiente local com `semear_dados_demo`: capturas a 360, 390, 430 e 1280 px
-  comparadas ao protótipo (seção 2.1 do design); axe-core sem violação; Tab
+  comparadas à disposição de referência (seção 2.1 do design); axe-core sem violação; Tab
   pelos filtros, chips, "Como foi feito" e "Limpar filtro"; leitor de tela no
   filtro por chip; alto contraste do Windows; resultados em "Notas de
   implementação". — RF-06, RF-13, RNF-02, RNF-03

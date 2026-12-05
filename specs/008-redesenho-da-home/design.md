@@ -24,7 +24,7 @@ O redesenho mexe em quatro camadas, nesta ordem de dependência:
    entregar as habilidades já agrupadas por nível, com a contagem de projetos de
    cada uma, o total de projetos e as iniciais do perfil.
 3. **Templates e estáticos.** `home.html`, `base.html`, `styles.css` e
-   `main.js` seguem o protótipo validado a 390 e a 1280 px (seção 2.1); o filtro
+   `main.js` seguem a disposição de referência a 390 e a 1280 px (seção 2.1); o filtro
    de projetos passa a aceitar categoria **ou** tecnologia.
 4. **Marca.** Um módulo novo, `marca.py`, calcula as iniciais e serve o favicon
    SVG e o ícone de tela inicial PNG gerados delas, com os arquivos atuais de
@@ -35,10 +35,9 @@ Tema escuro, tokens de cor, fontes, menu do celular, seções Sobre e Contato
 
 ## 2. Componentes
 
-### 2.1 Protótipo validado
+### 2.1 Disposição de referência
 
-O desenho foi validado num protótipo navegável a 390 e a 1280 px, com os dados
-da demonstração, antes desta spec. Disposição de cada parte:
+A disposição de cada parte, a 390 e a 1280 px, com os dados da demonstração:
 
 ```text
 1280 px
@@ -81,7 +80,7 @@ colunas do rodapé empilhados; "Ver online" e "Código" empilhados, da mesma
 largura.
 ```
 
-O protótipo tinha o primeiro "Como foi feito" aberto só para mostrar o conteúdo;
+O primeiro "Como foi feito" aparece aberto acima só para mostrar o conteúdo;
 na página, todos começam fechados (RF-10).
 
 ### 2.2 `models.py`
@@ -95,8 +94,8 @@ na página, todos começam fechados (RF-10).
   texto (RF-10).
 - `Perfil`: sai `mostrar_progresso`.
 - `Tecnologia`: saem `icone` e `mostrar_no_home` (ADR-04).
-- `CategoriaHabilidade`: sai `icone` (o bloco de área não tem ícone no
-  protótipo; ADR-04).
+- `CategoriaHabilidade`: sai `icone` (o bloco de área não tem ícone na
+  disposição de referência; ADR-04).
 - `Estatistica`: o modelo sai (RF-05, decisão resolvida 4).
 
 ### 2.3 `marca.py` (novo)
@@ -361,8 +360,7 @@ filtrado.
 **Decisão.** Chip e categoria não se combinam: ativar um desfaz o outro.
 **Alternativas.** Combinar os dois (categoria E tecnologia).
 **Porquê.** A combinação esvazia a grade com facilidade (poucos projetos por
-categoria) e exige explicar dois estados ao mesmo tempo; o protótipo validado
-já zerava a categoria ao ativar o chip.
+categoria) e exige explicar dois estados ao mesmo tempo.
 **Trade-off.** Não dá para pedir "APIs com Django" de uma vez.
 
 ### ADR-08 — O foco segue o filtro até os projetos

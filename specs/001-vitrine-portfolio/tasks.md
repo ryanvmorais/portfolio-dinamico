@@ -23,7 +23,7 @@ origin: engenharia reversa do código existente (app_portfolio)
       `test_home_query_count`) cobrindo status HTTP, criação de model e teto
       de queries.
 
-## Etapa 1 — Modernização (esta sessão)
+## Etapa 1 — Modernização (2026-09-11)
 
 - [x] `pytest.ini` corrigido (docstring inválida quebrava toda a suíte de
       testes — nenhum teste rodava antes desta correção). — pré-requisito
@@ -43,7 +43,7 @@ origin: engenharia reversa do código existente (app_portfolio)
       `mypy app_portfolio portfolio` e `pytest` verdes (13 testes, 97% de
       cobertura em `app_portfolio`).
 
-## Etapa 2 — Documentação (esta sessão)
+## Etapa 2 — Documentação (2026-09-11)
 
 - [x] Esta spec (`001-vitrine-portfolio/`) escrita por engenharia reversa. — origem
 - [x] `docs/stack.md` documenta `Pillow`/`whitenoise` (pipeline de imagem e

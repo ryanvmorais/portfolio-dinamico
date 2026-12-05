@@ -52,8 +52,9 @@ Não se avança de fase sem o "ok" humano — esse é o fluxo para **features
 novas**. As specs 001 a 003 foram reconstruídas por **engenharia reversa** de
 um projeto já funcionando (exceção ao fluxo normal), então já
 nascem com `status: concluído` e `tasks.md` inteiramente `[x]`. A 004 nasceu de
-uma auditoria de interface e foi escrita junto da correção, a pedido do mantenedor
-("aplique tudo conforme recomendado"), sem as pausas de aprovação entre as fases.
+uma auditoria de interface e foi escrita junto da correção, por decisão do
+mantenedor de aplicar todas as correções de uma vez, sem as pausas de aprovação
+entre as fases.
 
 ## Como usar
 

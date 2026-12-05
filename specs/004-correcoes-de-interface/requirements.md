@@ -11,8 +11,8 @@ origin: nova feature (auditoria de interface em navegador real)
 
 # Requisitos — Correções da auditoria de interface
 
-> Escrita depois da auditoria, a pedido do mantenedor ("aplique todas as correções,
-> inclusive as sugestões, conforme recomendado"). Cada requisito nasceu de um
+> Escrita depois da auditoria, por decisão do mantenedor de aplicar todas as
+> correções, inclusive as sugestões. Cada requisito nasceu de um
 > achado medido em Chrome real (10 tamanhos de celular, 768 e 1280 px, axe-core
 > 4.14.0, Tab, formulário e dados opcionais). Os números "antes" abaixo são
 > dessa medição.
@@ -54,8 +54,8 @@ Os principais:
 - Os pontos de infraestrutura que a auditoria só viu de passagem: o
   `STATICFILES_STORAGE` (ignorado pelo Django 6.1; o nome certo é `STORAGES`) e
   a compressão do WhiteNoise ficam fora desta spec (issue #38, PR #39).
-- Leitor de tela de verdade, Safari no iPhone e produção (PythonAnywhere): não
-  verificados.
+- Leitor de tela de verdade, Safari no iPhone e produção (na época, o
+  PythonAnywhere): não verificados.
 
 ## 4. Requisitos funcionais e critérios de aceite
 
@@ -311,10 +311,8 @@ Os principais:
 2. **Filtros e botão do GitHub em 14 px:** continuam menores que o corpo (16 px),
    na mesma família. A auditoria os sinaliza como `fonte_do_corpo`;
    foram tratados como chips e botões secundários (ver ADR-09).
-3. **Imagens:** as imagens novas foram geradas com IA a partir dos prompts da
-   auditoria. O banco local não existia (o projeto só guarda dados no servidor);
-   foi criado um `db.sqlite3` de demonstração, ignorado pelo Git, com as seis
-   capas e a foto novas. Em produção, as imagens entram pelo admin.
+3. **Imagens:** as seis capas e a foto novas foram geradas com IA. Como o
+   `db.sqlite3` fica fora do Git, as imagens entram pelo admin.
 
 ## 7. Testes
 
