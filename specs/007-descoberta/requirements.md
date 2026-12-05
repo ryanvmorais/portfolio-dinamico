@@ -6,7 +6,7 @@ related:
   - 004-correcoes-de-interface
   - 005-modo-demonstracao
   - 006-hospedagem
-origin: nova feature
+origin: concepção
 ---
 
 # Requisitos — Descoberta da demo pelos buscadores e pelas redes sociais

@@ -13,7 +13,7 @@ de referência para os próximos projetos.
 
 ## Estrutura
 
-```
+```text
 specs/
   README.md                      # este arquivo (metodologia + índice)
   NNN-nome-da-feature/
@@ -33,7 +33,7 @@ specs/
   status: rascunho | aprovado | em andamento | concluído
   date: AAAA-MM-DD
   related: [outras specs]      # opcional
-  origin: <nova feature | engenharia reversa do código existente (...)>
+  origin: concepção | engenharia reversa   # o detalhe da origem vai na prosa
   ---
   ```
 - **Critérios de aceite** em **Given/When/Then** (BDD) — testáveis.
@@ -44,7 +44,7 @@ specs/
 
 ## Workflow (4 fases com portões de aprovação)
 
-```
+```text
 requirements.md  ──(aprovação)──▶  design.md  ──(aprovação)──▶  tasks.md  ──(aprovação)──▶  implementação
 ```
 

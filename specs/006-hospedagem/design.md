@@ -6,7 +6,7 @@ related:
   - 002-formulario-contato
   - 003-configuracao-seguranca
   - 005-modo-demonstracao
-origin: nova feature
+origin: concepção
 ---
 
 # Design — Hospedagem da demo na Railway
