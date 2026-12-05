@@ -18,7 +18,7 @@ media/*
 !media/.gitkeep
 # Pasta gerada pelo collectstatic (usada apenas no deploy)
 staticfiles/
-# Cache em arquivo do rate limit (FileBasedCache) -- puramente local/runtime
+# Cache em arquivo do rate limit (CacheArquivoAtomico), só de execução e local
 django_cache/
 
 # --- 3. SEGURANÇA E PRIVACIDADE (CRÍTICO) ---
