@@ -20,7 +20,7 @@ origin: engenharia reversa do código existente (portfolio/settings.py)
       na Etapa 1). — RF-05
 - [x] URL do Admin ofuscada via `.env`. — RF-06
 
-## Etapa 1 — Auditoria de segurança e correções (esta sessão)
+## Etapa 1 — Auditoria de segurança e correções (2026-09-11)
 
 - [x] Varredura completa em 5 camadas: dependências (`pip-audit`), SAST
       (`semgrep`, 459 regras/85 arquivos, 0 achados), segredos
@@ -34,7 +34,7 @@ origin: engenharia reversa do código existente (portfolio/settings.py)
 - [x] Portão de qualidade após as correções. — `pytest` verde (6 testes
       originais, antes da expansão da suíte na spec 002)
 
-## Etapa 2 — Modernização de infraestrutura (esta sessão)
+## Etapa 2 — Modernização de infraestrutura (2026-09-11)
 
 - [x] Migração de `pip` + `requirements/*.txt` para `uv` (`pyproject.toml` +
       `uv.lock`). Não é um requisito funcional desta spec, mas sustenta o
@@ -49,7 +49,7 @@ origin: engenharia reversa do código existente (portfolio/settings.py)
       `uv run black --check .`, `uv run mypy app_portfolio portfolio`,
       `uv run pytest` verdes.
 
-## Etapa 3 — Documentação (esta sessão)
+## Etapa 3 — Documentação (2026-09-11)
 
 - [x] Esta spec (`003-configuracao-seguranca/`) escrita por engenharia
       reversa, documentando tanto o estado original quanto as correções da
@@ -113,7 +113,6 @@ origin: engenharia reversa do código existente (portfolio/settings.py)
       botão de envio sem parar no honeypot, e a árvore de acessibilidade do Chrome não
       tem o campo. — RF-10 — Tab de `mensagem` para o botão de envio; o campo fora da
       árvore de acessibilidade.
-- [x] Pasta temporária, servidor e navegador da conferência encerrados.
 
 ## Etapa 7 — Documentação e fechamento
 

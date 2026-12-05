@@ -68,7 +68,7 @@ select = ["E", "W", "F", "I", "UP", "D", "D213"]
 # longas não são quebradas pelo formatador e não devem falhar o lint.
 ignore = [
     "E501",
-    "D1",  # docstring ausente (D100 a D107) fica fora do portão por enquanto; tire daqui conforme cada módulo for documentado
+    "D1",  # docstring ausente (D100 a D107) não reprova o lint; a convenção de docstrings do CLAUDE.md vale na revisão
     "D212",  # o estilo do projeto abre a docstring com `"""` sozinho e o resumo na linha seguinte (D213)
     "D205",  # o resumo pode ser um parágrafo que quebra linha, seguido de linha em branco
 ]
@@ -105,7 +105,7 @@ disallow_any_generics = false
 show_error_codes = true
 pretty = true
 plugins = ["mypy_django_plugin.main"]
-exclude = ['migrations/', '\.venv/', 'venv-portfolio/']
+exclude = ['migrations/', '\.venv/']
 
 # Migrations são auto-geradas: não exigir tipagem
 [[tool.mypy.overrides]]

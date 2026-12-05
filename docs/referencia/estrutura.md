@@ -28,7 +28,7 @@ app_portfolio/        # A única aplicação
   test_readme_en.py    # Compara o README.en.md com o README.md (títulos, tabela, selos, blocos, links)
   test_comentarios_templates.py # Guarda a regra dos comentários dos templates ({# #}, nunca <!-- -->)
   test_estilo_inline.py # Barra style= e <style> nos templates (a CSP não aceita estilo inline) e confere o honeypot escondido pela classe
-  test_impessoalidade.py # Falha se o nome do mantenedor aparecer em arquivo versionado ou se este arquivo citar skill pessoal
+  test_impessoalidade.py # Falha com o nome do mantenedor em arquivo versionado, skill pessoal no CLAUDE.md, em .claude/ ou nas specs, caminho da máquina dele ou link de sessão do Claude
   conftest.py          # Fixtures de toda a suíte: STATIC_ROOT numa pasta vazia (com avisos virando falha, o WhiteNoise derrubaria cada pedido)
   management/commands/semear_dados_demo.py # Dados fictícios (Lighthouse CI e dev)
   migrations/

@@ -22,7 +22,7 @@ origin: engenharia reversa do código existente (app_portfolio)
 - [x] Testes originais (`test_contato_xss_sanitization`, `test_rate_limit_blocking`,
       `test_contato_honeypot_bot_protection`).
 
-## Etapa 1 — Correções da auditoria de segurança (esta sessão)
+## Etapa 1 — Correções da auditoria de segurança (2026-09-11)
 
 - [x] `app_portfolio/models.py`: `mensagem` ganhou `MaxLengthValidator(5000)`
       + migração `0022_alter_mensagemcontato_mensagem`. — RF-04 (achado BAIXA:
@@ -39,7 +39,7 @@ origin: engenharia reversa do código existente (app_portfolio)
 - [x] Portão de qualidade após cada correção. — `pytest` verde (6 testes
       originais + fixes, antes de expandir a suíte na Etapa 2)
 
-## Etapa 2 — Modernização e expansão de testes (esta sessão)
+## Etapa 2 — Modernização e expansão de testes (2026-09-11)
 
 - [x] `pytest.ini` corrigido (docstring inválida impedia qualquer teste de
       rodar — bloqueava inclusive a verificação das correções da Etapa 1).
@@ -61,7 +61,7 @@ origin: engenharia reversa do código existente (app_portfolio)
       `mypy app_portfolio portfolio` e `pytest` verdes (13 testes no total do
       app, cobertura de `views.py` em 100%).
 
-## Etapa 3 — Documentação (esta sessão)
+## Etapa 3 — Documentação (2026-09-11)
 
 - [x] Esta spec (`002-formulario-contato/`) escrita por engenharia reversa,
       incluindo as correções da Etapa 1 como parte do histórico. — origem

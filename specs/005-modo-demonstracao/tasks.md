@@ -67,8 +67,8 @@ uv run pytest
 - [x] Conferência no Chrome a 390 e 1280 px com o modo ligado: contraste dos
       dois avisos (AA), Tab até o link e o botão de fechar, aviso anunciado pelo
       leitor de tela, CSP sem bloqueio no console. — RNF-01, RNF-02
-- [x] `specs/005-modo-demonstracao/`: capturas em WebP da tela real (390 e
-      1280 px, antes e depois do envio). — RF-04, RF-05
+- [x] Capturas da tela real (390 e 1280 px, antes e depois do envio), usadas na
+      conferência e não versionadas (desvio 8 do design). — RF-04, RF-05
 - [x] Portão de qualidade. — 157 passed; ruff/black/mypy verdes
 
 ## Etapa 4 — Documentação

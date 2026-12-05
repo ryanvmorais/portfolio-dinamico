@@ -125,8 +125,7 @@ O `main.js` mostra `message` de toda resposta que não seja `ok` com
   só da Inter; a CSP perde `fonts.googleapis.com` e `fonts.gstatic.com`.
 - **Alternativas:** manter o Google Fonts; pacote npm (exigiria build).
 - **Porquê:** sem requisição de terceiros (LGPD), sem CSS externo bloqueando a
-  primeira pintura e uma superfície de CSP menor. É o caminho que o blog culinário
-  já seguiu.
+  primeira pintura e uma superfície de CSP menor.
 - **Trade-off:** 80 KB de fontes no repositório e atualização manual.
 
 ### ADR-06 — Um componente de aviso para os dois fluxos
