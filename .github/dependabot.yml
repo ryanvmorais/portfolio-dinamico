@@ -18,8 +18,8 @@ updates:
     cooldown:
       default-days: 7
     commit-message:
-      prefix: "build(deps)"
-      prefix-development: "build(deps-dev)"
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
     labels:
       - "dependencies"
     groups:
@@ -40,7 +40,7 @@ updates:
     cooldown:
       default-days: 7
     commit-message:
-      prefix: "build(ci)"
+      prefix: "chore(ci)"
     labels:
       - "dependencies"
     groups:
