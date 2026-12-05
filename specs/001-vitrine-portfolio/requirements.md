@@ -4,7 +4,7 @@ status: concluído
 date: 2026-09-11
 related:
   - 002-formulario-contato
-origin: engenharia reversa do código existente (app_portfolio)
+origin: engenharia reversa
 ---
 
 # Requisitos — Vitrine do Portfólio

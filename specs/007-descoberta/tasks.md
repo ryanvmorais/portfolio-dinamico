@@ -6,7 +6,7 @@ related:
   - 004-correcoes-de-interface
   - 005-modo-demonstracao
   - 006-hospedagem
-origin: nova feature
+origin: concepção
 ---
 
 # Tarefas — Descoberta da demo pelos buscadores e pelas redes sociais
@@ -108,6 +108,6 @@ enviar o sitemap aos buscadores acontecem depois do deploy, fora do repositório
 - [x] `docs/referencia/configuracoes.md`: `URL_PUBLICA`, a validação na subida e
   os arquivos de descoberta. — RNF-04
 - [x] `specs/README.md`: linha da 007 no índice; os três arquivos da spec com
-  `status: concluído`. —
+  `status: concluído`.
 - [x] Portão de qualidade: `uv run ruff check --fix .`, `uv run black .`,
   `uv run mypy app_portfolio portfolio`, `uv run pytest`. — 230 passed (193 antes da spec); ruff, black e mypy verdes.

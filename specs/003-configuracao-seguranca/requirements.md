@@ -4,7 +4,7 @@ status: concluído
 date: 2026-09-11
 related:
   - 002-formulario-contato
-origin: engenharia reversa do código existente (portfolio/settings.py)
+origin: engenharia reversa
 ---
 
 # Requisitos — Configuração e Segurança

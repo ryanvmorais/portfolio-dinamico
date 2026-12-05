@@ -1,3 +1,8 @@
-# Hooks do Git rodam no sh (no Windows, o do Git): fim de linha LF sempre, mesmo num checkout
-# com core.autocrlf=true. Com CRLF o shebang vira "sh\r" e o hook falha.
-.githooks/* text eol=lf
+# Normaliza o fim de linha: LF no repositório e no checkout, em qualquer sistema. Importa no
+# Windows (autocrlf), onde o CR quebra o hook: com CRLF o shebang vira "sh\r" e o hook falha.
+* text=auto eol=lf
+
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary

@@ -6,7 +6,7 @@ related:
   - 001-vitrine-portfolio
   - 002-formulario-contato
   - 003-configuracao-seguranca
-origin: nova feature (auditoria de interface em navegador real)
+origin: concepção
 ---
 
 # Requisitos — Correções da auditoria de interface

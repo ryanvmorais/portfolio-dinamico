@@ -6,7 +6,7 @@ related:
   - 002-formulario-contato
   - 003-configuracao-seguranca
   - 005-modo-demonstracao
-origin: nova feature
+origin: concepção
 ---
 
 # Tarefas — Hospedagem da demo na Railway
@@ -102,7 +102,7 @@ As etapas 1 a 4 vão num PR. A etapa 5 vai num PR próprio, depois de o deploy d
   conteúdo cadastrado e o modo demonstração ligado: link da demo no `README.md` e
   no `README.en.md`. — RNF-05
 - [x] `specs/README.md`: linha da 006 com `concluído`; os três arquivos da spec com
-  `status: concluído`. —
+  `status: concluído`.
 - [x] Portão de qualidade: `uv run ruff check --fix .`, `uv run black .`,
   `uv run mypy app_portfolio portfolio`, `uv run pytest`. — 186 passed; ruff, black e
   mypy verdes.

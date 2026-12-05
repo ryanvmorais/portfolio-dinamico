@@ -705,14 +705,14 @@ class TestSegurancaContato:
         antes de salvar a mensagem no banco de dados.
         """
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "Hacker",
             "email": "hacker@evil.com",
             "assunto": "Ataque",
             "mensagem": '<script>alert("xss")</script>Olá',
             "honeypot": "",
         }
-        client.post(url, data, follow=True)
+        client.post(url, dados, follow=True)
 
         msg = MensagemContato.objects.get()
         # O texto exato: escapar no lugar de tirar (&lt;script&gt;) também passaria
@@ -725,7 +725,7 @@ class TestSegurancaContato:
         o segundo (imediato) deve retornar uma mensagem de erro/aguarde.
         """
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "U",
             "email": "u@t.com",
             "assunto": "O",
@@ -733,8 +733,8 @@ class TestSegurancaContato:
             "honeypot": "",
         }
 
-        primeira = client.post(url, data, follow=True)  # Primeiro envio: Sucesso
-        segunda = client.post(url, data, follow=True)  # Segundo envio: Bloqueio
+        primeira = client.post(url, dados, follow=True)  # Primeiro envio: Sucesso
+        segunda = client.post(url, dados, follow=True)  # Segundo envio: Bloqueio
 
         assert [a.message for a in primeira.context["messages"]] == [MENSAGEM_ENVIADO]
         assert [a.message for a in segunda.context["messages"]] == [
@@ -790,21 +790,21 @@ class TestSegurancaContato:
         O sistema deve ignorar o envio e não salvar nada no banco.
         """
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "Bot",
             "email": "b@b.com",
             "assunto": "S",
             "mensagem": "A",
             "honeypot": "Sou robô",
         }
-        response = client.post(url, data)
+        response = client.post(url, dados)
         assert response.status_code == 302  # Redirecionamento (Ignorado)
         assert MensagemContato.objects.count() == 0  # Nada foi salvo
 
     def test_contato_envia_email_com_sucesso(self, client) -> None:
         """Um envio válido gera um e-mail, da conta para ela mesma, com os dados."""
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "Ana",
             "email": "ana@example.com",
             "assunto": "Orçamento",
@@ -812,7 +812,7 @@ class TestSegurancaContato:
             "honeypot": "",
         }
 
-        client.post(url, data, follow=True)
+        client.post(url, dados, follow=True)
 
         (email,) = mail.outbox
         assert email.subject == "Novo Contato: Orçamento"
@@ -825,7 +825,7 @@ class TestSegurancaContato:
     def test_contato_ajax_sucesso_retorna_json(self, client) -> None:
         """Requisição AJAX bem-sucedida retorna JSON (não redirect) com status 200."""
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "U",
             "email": "u@t.com",
             "assunto": "O",
@@ -833,7 +833,7 @@ class TestSegurancaContato:
             "honeypot": "",
         }
 
-        response = client.post(url, data, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        response = client.post(url, dados, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
 
         assert response.status_code == 200
         assert response.json()["status"] == "success"
@@ -841,17 +841,17 @@ class TestSegurancaContato:
     def test_contato_ajax_bloqueio_retorna_429(self, client) -> None:
         """Segundo envio AJAX dentro da janela de rate limit retorna HTTP 429."""
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "U",
             "email": "u@t.com",
             "assunto": "O",
             "mensagem": "M",
             "honeypot": "",
         }
-        headers = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
+        cabecalhos = {"HTTP_X_REQUESTED_WITH": "XMLHttpRequest"}
 
-        client.post(url, data, **headers)
-        response = client.post(url, data, **headers)
+        client.post(url, dados, **cabecalhos)
+        response = client.post(url, dados, **cabecalhos)
 
         assert response.status_code == 429
         assert response.json() == {"status": "error", "message": MENSAGEM_LIMITE_ENVIO}
@@ -861,7 +861,7 @@ class TestSegurancaContato:
     def test_contato_erro_envio_email(self, client, caplog) -> None:
         """Falha no SMTP não derruba a request; AJAX recebe 500 com JSON de erro."""
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "U",
             "email": "u@t.com",
             "assunto": "O",
@@ -873,7 +873,7 @@ class TestSegurancaContato:
         with patch(
             "app_portfolio.views.send_mail", side_effect=Exception("SMTP indisponível")
         ):
-            response = client.post(url, data, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+            response = client.post(url, dados, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
 
         assert response.status_code == 500
         assert response.json() == {"status": "error", "message": MENSAGEM_FALHA_ENVIO}
@@ -906,7 +906,7 @@ class TestSegurancaContato:
     def test_contato_ajax_dados_invalidos_retorna_400(self, client) -> None:
         """Formulário inválido (e-mail malformado) via AJAX retorna HTTP 400."""
         url = reverse("home")
-        data = {
+        dados = {
             "nome": "U",
             "email": "nao-e-email",
             "assunto": "O",
@@ -914,7 +914,7 @@ class TestSegurancaContato:
             "honeypot": "",
         }
 
-        response = client.post(url, data, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        response = client.post(url, dados, HTTP_X_REQUESTED_WITH="XMLHttpRequest")
 
         assert response.status_code == 400
         assert response.json()["status"] == "error"
@@ -1125,7 +1125,7 @@ class TestServirMidia:
         Põe uma imagem e uma subpasta no ``MEDIA_ROOT`` temporário.
 
         Args:
-            settings: Fixture do pytest-django.
+            settings (LazySettings): Fixture do pytest-django.
             tmp_path (Path): Pasta temporária do teste.
 
         Returns:

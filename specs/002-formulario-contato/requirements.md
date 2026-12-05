@@ -5,7 +5,7 @@ date: 2026-09-11
 related:
   - 001-vitrine-portfolio
   - 003-configuracao-seguranca
-origin: engenharia reversa do código existente (app_portfolio)
+origin: engenharia reversa
 ---
 
 # Requisitos — Formulário de Contato

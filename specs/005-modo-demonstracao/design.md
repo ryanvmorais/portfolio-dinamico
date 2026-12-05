@@ -5,7 +5,7 @@ date: 2026-11-16
 related:
   - 002-formulario-contato
   - 004-correcoes-de-interface
-origin: nova feature
+origin: concepção
 ---
 
 # Design — Modo demonstração do formulário de contato

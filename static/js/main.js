@@ -4,6 +4,8 @@
 // ponto de entrada fica no fim do arquivo, depois de todas as funções.
 // ---------------------------------------------------------------------------
 
+// @ts-check
+
 (function () {
     'use strict';
 

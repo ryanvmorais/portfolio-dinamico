@@ -6,7 +6,7 @@ related:
   - 001-vitrine-portfolio
   - 004-correcoes-de-interface
   - 007-descoberta
-origin: nova feature
+origin: concepção
 ---
 
 # Tarefas — Redesenho da home para quem avalia o portfólio
