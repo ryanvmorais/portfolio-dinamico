@@ -14,6 +14,7 @@ db.sqlite3
 db.sqlite3-journal
 # Pasta de mídia (fotos que você sobe no admin) deve ficar fora do Git
 media/*
+# Exceção: o .gitkeep mantém a pasta no clone (media/* ignora o conteúdo, não a pasta).
 !media/.gitkeep
 # Pasta gerada pelo collectstatic (usada apenas no deploy)
 staticfiles/
@@ -27,13 +28,18 @@ django_cache/
 .env.*
 # Exceção: o .env.example é o modelo versionado, sem valor real.
 !.env.example
+# Nomes comuns de arquivo com credencial, por precaução: o projeto não os usa.
 config.json
 secrets.txt
+# Logs são saída de execução, local a cada máquina.
 *.log
+# Catálogo de tradução gerado pelo makemessages, recriável.
 *.pot
+# Redundante com o *.py[cod] da seção 1; fica como rede de segurança.
 *.pyc
 
 # --- 4. JAVASCRIPT / NODE.JS (v0/Vercel/Front-end) ---
+# Saídas de ferramentas de front-end; o projeto não tem build de JS, então é só precaução.
 node_modules/
 .vercel/
 .next/
@@ -57,6 +63,7 @@ Thumbs.db
 *.bak
 
 # --- 6. COMPILADOS, BINÁRIOS E EXTRAS ---
+# Binários e caches das ferramentas de qualidade (pytest, coverage, mypy, ruff): recriáveis.
 *.exe
 *.obj
 *.out
