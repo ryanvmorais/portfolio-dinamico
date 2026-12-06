@@ -8,6 +8,7 @@ Mapa: procura onde fica um arquivo ou o que ele faz? Esta é a árvore comentada
 ```
 portfolio/           # Configuração do projeto Django (settings, urls raiz, wsgi/asgi)
 app_portfolio/        # A única aplicação
+scripts/              # auditoria_severidade.py: reprova o pip-audit só em severidade alta, crítica ou desconhecida (só biblioteca-padrão)
   apps.py              # AppConfig da aplicação
   models.py           # Todos os modelos de dados
   views.py             # home (GET da vitrine, habilidades agrupadas por nível + POST do contato) e servir_midia (/media/ com e sem DEBUG)

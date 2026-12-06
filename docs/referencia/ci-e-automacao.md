@@ -6,7 +6,9 @@ Mapa: vai mexer em `.github/workflows/`, `.github/dependabot.yml` ou `.github/li
 
 `.github/workflows/ci.yml` roda em todo push na `main` e em todo `pull_request`, com dois jobs
 independentes: **`qualidade`** (`ruff check` → `black --check` → `mypy app_portfolio portfolio` →
-`pytest`) e **`seguranca`** (`pip-audit` + `manage.py check --deploy`, `DEBUG=False`).
+`pytest`) e **`seguranca`** (`pip-audit` + `manage.py check --deploy`, `DEBUG=False`). O relatório do
+`pip-audit` passa por `scripts/auditoria_severidade.py`, que só reprova em severidade alta, crítica ou
+desconhecida.
 
 O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `codeql.yml`, em PR, na
 `main` e uma vez por semana; não é check obrigatório. O Dependabot (`.github/dependabot.yml`, `uv` +
@@ -17,13 +19,14 @@ O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `co
 `.githooks/pre-commit` roda a mesma sequência do job `qualidade` (`ruff check` → `black --check` →
 `mypy app_portfolio portfolio` → `pytest`), só verificando, e aborta o commit na primeira falha.
 Ative uma vez por clone com `git config core.hooksPath .githooks`. O `.gitattributes` mantém o hook
-em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh` e o hook não roda.
+em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh
+` e o hook não roda.
 
 ## pip-audit semanal
 
 O `pip-audit` roda toda segunda, às 09:00 de São Paulo (e à mão), sobre o `uv.lock`
 (`.github/workflows/pip-audit.yml`), porque o CI só roda em push/PR e o Dependabot nem sempre abre PR. Run vermelho =
-CVE no lock; a resposta é subir o pacote afetado (`uv lock --upgrade-package <pacote>`).
+CVE de severidade alta, crítica ou desconhecida no lock (`scripts/auditoria_severidade.py`; baixa e moderada saem no log); a resposta é subir o pacote afetado (`uv lock --upgrade-package <pacote>`).
 
 ## Lighthouse CI
 
