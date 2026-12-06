@@ -2,7 +2,8 @@
 # (ruff -> black -> mypy -> pytest) para que um check verde no PR signifique o
 # mesmo que um clone limpo passando. Dois jobs independentes:
 #   qualidade  ruff -> black --check -> mypy -> pytest  (matriz: Python 3.12 a 3.15)
-#   seguranca  pip-audit (CVEs) + manage.py check --deploy (postura de produção)
+#   seguranca  pip-audit (CVEs) + manage.py check --deploy (postura de produção); o pip-audit
+#              reprova só em severidade alta, crítica ou desconhecida (scripts/auditoria_severidade.py)
 #
 # A matriz cobre todas as versões que o Django 6.1 suporta: do piso, o 3.12
 # (o mínimo do framework), ao 3.15, a estável mais nova (declarada desde a
@@ -94,8 +95,22 @@ jobs:
       - name: Sincroniza o ambiente
         run: uv sync --frozen
 
-      - name: pip-audit (CVEs conhecidas nas dependencias)
-        run: uv run pip-audit
+      - name: Exporta o uv.lock para requirements
+        run: uv export --frozen --no-emit-project --no-hashes --all-groups --all-extras -o requirements-audit.txt
+
+      # --no-deps: o export já traz o grafo completo e travado; sem isso o pip-audit resolveria de
+      # novo e auditaria um conjunto que não é o do lock. A ferramenta roda com o mesmo cooldown de
+      # 7 dias das dependências.
+      - name: pip-audit (CVEs conhecidas)
+        run: |
+          uvx --exclude-newer "7 days" pip-audit --requirement requirements-audit.txt \
+            --no-deps --disable-pip --format json --output auditoria.json || true
+
+      # Só alta, crítica ou desconhecida reprovam: é a severidade que justifica atualizar antes da
+      # espera de 7 dias. Baixa e moderada saem no log e esperam a atualização normal. O código de
+      # saída do pip-audit (1 com qualquer aviso) fica de lado; sem o relatório, o filtro reprova.
+      - name: Reprova só em severidade alta, crítica ou desconhecida
+        run: uv run --no-project scripts/auditoria_severidade.py auditoria.json
 
       - name: check --deploy (SSL, HSTS, cookies, headers)
         run: uv run python manage.py check --deploy

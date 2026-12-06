@@ -73,6 +73,7 @@ serve de template documentado com todos os placeholders.
 ```
 portfolio/        # Configuração do projeto Django (settings, urls raiz, wsgi/asgi)
 app_portfolio/    # A única aplicação: models, views, forms, admin, utils, marca, descoberta e os testes ao lado
+scripts/          # auditoria_severidade.py: o relatório do pip-audit só reprova em severidade alta, crítica ou desconhecida
 templates/        # Templates na raiz do projeto (home, base e páginas de erro sobre o erro.html)
 static/           # styles.css, fontes.css, fonts/, js/main.js, icons/ e img/
 specs/            # Spec-driven development; índice em specs/README.md
