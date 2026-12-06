@@ -10,8 +10,8 @@
 # Gatilhos: o repositório é público, então os minutos de Actions e o armazenamento dos
 # artefatos não têm teto, e o workflow roda em PR (só quando algo que muda a página
 # muda) e à mão (Actions > Lighthouse > Run workflow). Não roda no push da main: o
-# deploy da Railway espera todos os checks do commit ("Wait for CI"), e uma medição
-# instável aqui pularia o deploy. O código que chega à main já foi medido no PR.
+# código que chega à main já foi medido no PR, e um deploy que esperasse todos os
+# checks do commit (o "Wait for CI" da Railway) seria pulado por uma medição instável.
 #
 # O site sobe com dados de demonstração (manage.py semear_dados_demo): um banco vazio
 # daria uma Home sem perfil, projetos nem habilidades. As imagens são geradas
