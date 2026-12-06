@@ -19,8 +19,7 @@ O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `co
 `.githooks/pre-commit` roda a mesma sequência do job `qualidade` (`ruff check` → `black --check` →
 `mypy app_portfolio portfolio` → `pytest`), só verificando, e aborta o commit na primeira falha.
 Ative uma vez por clone com `git config core.hooksPath .githooks`. O `.gitattributes` mantém o hook
-em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh
-` e o hook não roda.
+em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh\r` e o hook não roda.
 
 ## pip-audit semanal
 
