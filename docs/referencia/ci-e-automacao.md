@@ -29,7 +29,8 @@ CVE de severidade alta, crítica ou desconhecida no lock (`scripts/auditoria_sev
 
 ## Lighthouse CI
 
-`.github/workflows/lighthouse.yml` audita a Home em mobile e desktop, em PR que mude a página, no
-push da `main` e à mão; **não é check obrigatório**. Sobe com `manage.py semear_dados_demo` (só
+`.github/workflows/lighthouse.yml` audita a Home em mobile e desktop, em PR que mude a página e à
+mão; **não é check obrigatório**. Não roda no push da `main`: o deploy da Railway com "Wait for CI"
+espera todos os checks do commit, e uma medição instável pularia o deploy. Sobe com `manage.py semear_dados_demo` (só
 `DEBUG=True`). Limites em `.github/lighthouse/*.json`; `@lhci/cli` fixado em `LHCI_VERSION`.
 Detalhes em `docs/stack.md`; teste em `app_portfolio/test_semear_dados_demo.py`.
