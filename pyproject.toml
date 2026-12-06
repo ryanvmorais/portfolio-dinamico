@@ -68,6 +68,11 @@ ignore = [
     "D205",  # o resumo pode ser um parágrafo que quebra linha, seguido de linha em branco
 ]
 
+[tool.ruff.lint.isort]
+# O módulo de scripts/ fica fora do `src` do ruff: sem isto, o import dele nos testes
+# seria ordenado como biblioteca de terceiros.
+known-first-party = ["auditoria_severidade"]
+
 [tool.ruff.lint.pydocstyle]
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
 convention = "google"
@@ -90,6 +95,9 @@ show_error_codes = true
 pretty = true
 plugins = ["mypy_django_plugin.main"]
 exclude = ['migrations/', '\.venv/']
+# O filtro de severidade da auditoria (scripts/) é importado pelos testes: o mypy o acha aqui
+# e o confere junto, sem a pasta virar pacote.
+mypy_path = "scripts"
 
 # Migrations são auto-geradas: não exigir tipagem
 [[tool.mypy.overrides]]
@@ -131,7 +139,9 @@ omit = ["*/migrations/*", "*/tests/*"]
 [tool.pytest]
 DJANGO_SETTINGS_MODULE = "portfolio.settings"
 python_files = ["tests.py", "test_*.py", "*_tests.py"]
-pythonpath = ["."]
+# O projeto não é instalado (package = false): os testes importam o app da raiz, e o
+# filtro de severidade da auditoria (scripts/), da pasta dele, sem a tornar um pacote.
+pythonpath = [".", "scripts"]
 # strict liga strict_config, strict_markers, strict_xfail e strict_parametrization_ids.
 strict = true
 addopts = ["-ra", "--durations=15"]  # os 15 mais lentos fecham toda rodada
