@@ -4,9 +4,9 @@ Testes de impessoalidade: o que é versionado fala com quem clonou o repositóri
 Tudo o que mora no repositório é escrito para quem o lê, e não para o mantenedor: o nome
 dele não aparece em prosa, comentário ou nome de arquivo; o ``CLAUDE.md``, a pasta
 ``.claude/`` e as specs descrevem o projeto sem apontar para skills pessoais, que quem
-clona não tem; e nenhum arquivo cita pasta da máquina do mantenedor nem link de sessão
-do Claude, que só abrem para ele. Os testes varrem os arquivos versionados e apontam o
-arquivo e a linha de cada violação.
+clona não tem; e nenhum arquivo cita pasta da máquina do mantenedor, link de sessão do
+Claude nem nota da memória do Claude, que só abrem para ele. Os testes varrem os
+arquivos versionados e apontam o arquivo e a linha de cada violação.
 
 Estratégia de isolamento: só a lista de arquivos do ``git ls-files`` e o texto deles são
 lidos, nada é mockado. Os testes de varredura são pulados só sem a pasta ``.git``
@@ -62,6 +62,13 @@ _CAMINHO_DA_MAQUINA = re.compile(
 # Link de Artifact do Claude: rastro de uma sessão, que só abre na conta do mantenedor.
 # O ``claude.ai/code`` do cabeçalho do ``CLAUDE.md`` é o produto e não casa.
 _LINK_DE_ARTIFACT = re.compile(r"claude\.ai/(code/)?artifacts?/", re.IGNORECASE)
+
+# Nota da memória do Claude: wikilink com hífen ou o caminho ``memory/<nome>``. O
+# ``[[package]]`` do ``uv.lock`` não tem hífen, e o ``in-memory/`` tem hífen antes da
+# palavra: nenhum dos dois casa.
+_LINK_DA_MEMORIA = re.compile(
+    r"\[\[[a-z0-9]+(?:-[a-z0-9]+)+\]\]|(?<![\w/-])memory/[a-z0-9]+(?:-[a-z0-9]+)+"
+)
 
 # Este teste precisa citar os padrões para procurá-los.
 _EXCECOES_MAQUINA = frozenset({"app_portfolio/test_impessoalidade.py"})
@@ -257,6 +264,21 @@ def test_padrao_do_link_de_artifact(linha: str, casa: bool) -> None:
     assert bool(_LINK_DE_ARTIFACT.search(linha)) is casa
 
 
+@pytest.mark.parametrize(
+    ("linha", "casa"),
+    [
+        ("veja [[portfolio-decisoes]]", True),
+        ("em memory/lacunas-conhecidas.md", True),
+        ("o bloco [[package]] do uv.lock", False),
+        ("um cache in-memory/rapido-demais", False),
+        ("memory/notas", False),
+    ],
+)
+def test_padrao_do_link_da_memoria(linha: str, casa: bool) -> None:
+    """O wikilink e o caminho da nota casam; o bloco do TOML e o ``in-memory/``, não."""
+    assert bool(_LINK_DA_MEMORIA.search(linha)) is casa
+
+
 def test_nome_do_mantenedor_fora_dos_arquivos(versionados: list[str]) -> None:
     """Nenhum arquivo versionado cita o nome do mantenedor, salvo a licença."""
     achadas = _violacoes(versionados, _NOME, _EXCECOES_NOME)
@@ -286,3 +308,9 @@ def test_sem_link_de_artifact(versionados: list[str]) -> None:
     """Nenhum arquivo versionado traz link de Artifact, que só abre na conta dele."""
     achadas = _violacoes(versionados, _LINK_DE_ARTIFACT, _EXCECOES_MAQUINA)
     assert not achadas, "Link de Artifact do Claude:\n" + "\n".join(achadas)
+
+
+def test_sem_link_da_memoria(versionados: list[str]) -> None:
+    """Nenhum arquivo versionado aponta para a memória, que quem clonou não tem."""
+    achadas = _violacoes(versionados, _LINK_DA_MEMORIA, _EXCECOES_MAQUINA)
+    assert not achadas, "Link para a memória do Claude:\n" + "\n".join(achadas)
