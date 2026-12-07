@@ -1,0 +1,6 @@
+# Commits só de formatação, ignorados pelo `git blame` (o GitHub lê este arquivo
+# sozinho). Para usar localmente:
+#     git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: reformata o Python com ruff format
+69b50dd81ff0f74ca5a8cb557ace0bbc4618196a

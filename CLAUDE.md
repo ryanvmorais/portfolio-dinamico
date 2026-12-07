@@ -12,7 +12,7 @@ Deploy: processo único (WSGI, gunicorn), SQLite em dev e em produção (num vol
 pelo `DIRETORIO_DADOS`); receita de build da plataforma no `railpack.json`
 (spec 006).
 
-> **Python 3.12 é o piso (`requires-python = ">=3.12"`):** é o mínimo do Django 6.1. O `.python-version` fixa o 3.12 no desenvolvimento, o CI testa do 3.12 ao 3.15 (matriz) e `ruff`, `black` e `mypy` apontam para o 3.12: não use sintaxe exclusiva de versão mais nova (ex.: `except A, B:` sem parênteses, do 3.14).
+> **Python 3.12 é o piso (`requires-python = ">=3.12"`):** é o mínimo do Django 6.1. O `.python-version` fixa o 3.12 no desenvolvimento, o CI testa do 3.12 ao 3.15 (matriz) e `ruff` (lint e formato) e `mypy` apontam para o 3.12: não use sintaxe exclusiva de versão mais nova (ex.: `except A, B:` sem parênteses, do 3.14).
 
 ## Comandos Comuns
 
@@ -152,13 +152,14 @@ estáticos, mídia (`servir_midia`), dados graváveis, banco, log e e-mail:
 
 ## Qualidade e Automação (`pyproject.toml`)
 
-A configuração de `black`, `ruff`, `pytest`, `coverage` e `mypy` (strict, com `django-stubs`) fica
-no `pyproject.toml`; os detalhes e onde ficam os testes estão em `docs/referencia/estrutura.md`.
+A configuração de `ruff` (lint e formato), `pytest`, `coverage` e `mypy` (strict, com
+`django-stubs`) fica no `pyproject.toml`; os detalhes e onde ficam os testes estão em
+`docs/referencia/estrutura.md`.
 
 **Fluxo de qualidade (rodar a partir da raiz, antes de commitar):**
 ```bash
 uv run ruff check --fix .                  # 1. lint + ordena imports (ALTERA arquivos)
-uv run black .                             # 2. formata (ALTERA arquivos)
+uv run ruff format .                       # 2. formata (ALTERA arquivos)
 uv run mypy app_portfolio portfolio        # 3. checa tipos (NÃO altera, só reporta)
 uv run pytest                              # 4. roda os testes
 ```

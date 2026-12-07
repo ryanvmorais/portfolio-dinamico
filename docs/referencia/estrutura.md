@@ -50,7 +50,7 @@ static/
   icons/                # SVGs de UI, social/ só com GitHub e LinkedIn; default_perfil/default_projeto.webp, favicon.webp e apple-touch-icon.png (reservas sem perfil)
   img/portfolio-django-divulgacao.jpg # Cartão da demo nas redes sociais e social preview do repositório (1280×640; o envio ao GitHub é manual, em Settings)
 railpack.json          # Receita de build e start da Railway (uv sync --locked, collectstatic; migrate && gunicorn)
-pyproject.toml         # Gerenciado com uv. [project]=runtime, [dependency-groups].dev, [project.optional-dependencies].prod + config das ferramentas (ruff, black, mypy, pytest)
+pyproject.toml         # Gerenciado com uv. [project]=runtime, [dependency-groups].dev, [project.optional-dependencies].prod + config das ferramentas (ruff, mypy, pytest)
 uv.lock                # Lock único gerado por `uv lock` — todo o grafo pinado (NUNCA editar à mão)
 .python-version        # Fixa o Python 3.12 (o piso) no desenvolvimento
 .venv/                 # Ambiente virtual gerenciado pelo uv (gitignored; criado por `uv sync`)
@@ -64,7 +64,7 @@ SECURITY.md            # Política de segurança: relato privado pelos avisos do
 CODE_OF_CONDUCT.md     # Contributor Covenant 3.0 (original em inglês); denúncia pelo relato privado do GitHub
 LICENSE                # MIT
 .github/                # Serviços do GitHub (commitado)
-  workflows/ci.yml       # CI: job "qualidade" (ruff/black/mypy/pytest) + job "seguranca" (pip-audit + check --deploy); em push na main e em PR
+  workflows/ci.yml       # CI: job "qualidade" (ruff check/ruff format/mypy/pytest) + job "seguranca" (pip-audit + check --deploy); em push na main e em PR
   workflows/pip-audit.yml # pip-audit semanal sobre o uv.lock (segunda 09:00 de São Paulo e à mão)
   workflows/codeql.yml   # CodeQL (code scanning) de Python: PR, main e semanal
   workflows/lighthouse.yml # Lighthouse CI (config e resumo em .github/lighthouse/)
@@ -89,7 +89,7 @@ tem fixtures de isolamento próprias e um override no mypy.
 ## Configuração das ferramentas
 
 Toda a configuração das ferramentas de qualidade é centralizada no
-`pyproject.toml` (PEP 518): `black`, `ruff` (lint + isort), `pytest`,
+`pyproject.toml` (PEP 518): `ruff` (lint, isort e formato), `pytest`,
 `coverage` e `mypy` (modo strict, com `django-stubs`). A suíte de testes
 relaxa `disallow_untyped_defs`/`disallow_incomplete_defs` porque usa fixtures
 do `pytest-django` (`client`, `settings`) injetadas por parâmetro, sem tipo

@@ -28,7 +28,7 @@ Django Admin (escrita)  ──►  SQLite (db.sqlite3)  ──►  view home()  
 
 O runtime de todo o back-end. O piso é o 3.12, o mínimo que o Django 6.1
 aceita. O CI roda o projeto do 3.12 ao 3.15 (a versão estável mais
-atual), e o `ruff`, o `black` e o `mypy` apontam para o 3.12, para o próprio lint
+atual), e o `ruff` e o `mypy` apontam para o 3.12, para o próprio lint
 barrar sintaxe que o piso não tem.
 
 **Por que esta:** o piso acompanha o mínimo do framework e é testado de verdade
@@ -172,30 +172,27 @@ depender de um serviço de secrets externo — proporcional a um projeto solo.
 
 ### ruff
 
-Linter e organizador de imports (substitui `flake8` + `isort` num binário
-só, ordens de magnitude mais rápido — escrito em Rust). Primeiro passo do
-portão de qualidade.
+Linter, organizador de imports e formatador de código (substitui `flake8`,
+`isort` e `black` num binário só, ordens de magnitude mais rápido, escrito
+em Rust). O lint é o primeiro passo do portão de qualidade; o formato, o
+segundo (`ruff format --check`).
 
-**Por que este, e não flake8/isort separados:** um binário só, configuração
-centralizada no `pyproject.toml`, e reimplementa dezenas de plugins do
-`flake8` nativamente.
+**Por que este, e não flake8/isort/black separados:** um binário e uma
+configuração no `pyproject.toml`, menos dependências de dev, e hook e CI mais
+rápidos. O `ruff` reimplementa dezenas de plugins do `flake8` nativamente, e o
+`ruff format` segue o estilo do `black` (aspas, quebra de linha e espaçamento);
+aqui, só a largura vem configurada.
 
 **Estudar:** `uv run ruff check .` / `--fix`, os grupos de regra
 (`E`/`W` pycodestyle, `F` pyflakes, `I` isort, `UP` pyupgrade, `D` pydocstyle,
 que confere a forma das docstrings; docstring ausente ainda não barra) configurados
-em `[tool.ruff.lint]`.
+em `[tool.ruff.lint]`, e `uv run ruff format .` para formatar. O formato lê a
+largura e as exclusões de `[tool.ruff]`; em `[tool.ruff.format]`, o Markdown
+fica de fora, porque o formatador reescreveria os blocos de código das specs,
+que são esboços de leitura e não código que roda.
 
-**Docs:** [docs.astral.sh/ruff](https://docs.astral.sh/ruff/)
-
-### black
-
-Formatador de código sem opções de configuração de estilo (aspas, quebra de
-linha, espaçamento) — só o `line-length` é ajustável.
-
-**Por que este:** elimina debate de estilo no time (ou consigo mesmo, revendo
-o próprio código meses depois); é o formatador de fato do ecossistema Python.
-
-**Docs:** [black.readthedocs.io](https://black.readthedocs.io/)
+**Docs:** [docs.astral.sh/ruff](https://docs.astral.sh/ruff/) e
+[docs.astral.sh/ruff/formatter](https://docs.astral.sh/ruff/formatter/)
 
 ### mypy + django-stubs
 

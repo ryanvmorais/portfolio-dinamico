@@ -31,7 +31,6 @@ prod = [
 [dependency-groups]
 dev = [
     "ruff>=0.17.6",
-    "black>=26.10.1",
     "mypy>=2.4.1",
     "django-stubs[compatible-mypy]>=6.1.2",
     "ipython>=9.19.1",
@@ -59,7 +58,7 @@ extend-exclude = ["migrations", ".venv"]
 # E/W = pycodestyle, F = pyflakes (≈ flake8), I = isort, UP = pyupgrade, D = pydocstyle
 # (D213 pelo nome: a convenção Google o desliga)
 select = ["E", "W", "F", "I", "UP", "D", "D213"]
-# E501 (comprimento de linha) fica a cargo do black; docstrings/help_text e URLs
+# E501 (comprimento de linha) fica a cargo do ruff format; docstrings/help_text e URLs
 # longas não são quebradas pelo formatador e não devem falhar o lint.
 ignore = [
     "E501",
@@ -77,15 +76,10 @@ known-first-party = ["auditoria_severidade"]
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
 convention = "google"
 
+# --- Formatador (ruff format, que lê a largura e as exclusões de [tool.ruff]) ---
 [tool.ruff.format]
 # O Markdown fica como foi escrito: os blocos de código das specs são esboços de leitura.
 exclude = ["*.md"]
-
-# --- Formatador ---
-[tool.black]
-line-length = 88
-target-version = ["py312"]
-extend-exclude = "migrations|\\.venv"
 
 # --- Type checker ---
 [tool.mypy]

@@ -5,10 +5,10 @@ Mapa: vai mexer em `.github/workflows/`, `.github/dependabot.yml` ou `.github/li
 ## CI no GitHub Actions
 
 `.github/workflows/ci.yml` roda em todo push na `main` e em todo `pull_request`, com dois jobs
-independentes: **`qualidade`** (`ruff check` → `black --check` → `mypy app_portfolio portfolio` →
-`pytest`) e **`seguranca`** (`pip-audit` + `manage.py check --deploy`, `DEBUG=False`). O relatório do
-`pip-audit` passa por `scripts/auditoria_severidade.py`, que só reprova em severidade alta, crítica ou
-desconhecida.
+independentes: **`qualidade`** (`ruff check` → `ruff format --check` →
+`mypy app_portfolio portfolio` → `pytest`) e **`seguranca`** (`pip-audit` +
+`manage.py check --deploy`, `DEBUG=False`). O relatório do `pip-audit` passa por
+`scripts/auditoria_severidade.py`, que só reprova em severidade alta, crítica ou desconhecida.
 
 O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `codeql.yml`, em PR, na
 `main` e uma vez por semana; não é check obrigatório. O Dependabot (`.github/dependabot.yml`, `uv` +
@@ -16,8 +16,9 @@ O CodeQL (code scanning, grátis em repo público) roda no workflow próprio `co
 
 ## pre-commit versionado
 
-`.githooks/pre-commit` roda a mesma sequência do job `qualidade` (`ruff check` → `black --check` →
-`mypy app_portfolio portfolio` → `pytest`), só verificando, e aborta o commit na primeira falha.
+`.githooks/pre-commit` roda a mesma sequência do job `qualidade` (`ruff check` →
+`ruff format --check` → `mypy app_portfolio portfolio` → `pytest`), só verificando, e aborta o
+commit na primeira falha.
 Ative uma vez por clone com `git config core.hooksPath .githooks`. O `.gitattributes` mantém o hook
 em LF mesmo com `core.autocrlf=true`: com CRLF, o shebang vira `sh\r` e o hook não roda.
 
