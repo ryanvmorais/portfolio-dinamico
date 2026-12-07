@@ -1,7 +1,7 @@
 # Pipeline de CI (GitHub Actions). Espelha o portão de qualidade local
-# (ruff -> black -> mypy -> pytest) para que um check verde no PR signifique o
+# (ruff -> ruff format -> mypy -> pytest) para que um check verde no PR signifique o
 # mesmo que um clone limpo passando. Dois jobs independentes:
-#   qualidade  ruff -> black --check -> mypy -> pytest  (matriz: Python 3.12 a 3.15)
+#   qualidade  ruff -> ruff format --check -> mypy -> pytest  (matriz: Python 3.12 a 3.15)
 #   seguranca  pip-audit (CVEs) + manage.py check --deploy (postura de produção); o pip-audit
 #              reprova só em severidade alta, crítica ou desconhecida (scripts/auditoria_severidade.py)
 #
@@ -63,8 +63,8 @@ jobs:
       - name: Ruff (lint + ordem de imports)
         run: uv run ruff check .
 
-      - name: Black (formatacao)
-        run: uv run black --check .
+      - name: Ruff (formatação)
+        run: uv run ruff format --check .
 
       - name: Mypy (tipos)
         run: uv run mypy app_portfolio portfolio

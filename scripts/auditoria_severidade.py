@@ -148,9 +148,7 @@ def consultar_osv(ident: str) -> dict[str, Any] | None:
     url = URL_DO_OSV.format(urllib.parse.quote(ident, safe=""))
     try:
         # A URL é fixa em https; só o identificador vem do relatório, e entra escapado.
-        with urllib.request.urlopen(
-            url, timeout=TEMPO_LIMITE
-        ) as resposta:  # noqa: S310
+        with urllib.request.urlopen(url, timeout=TEMPO_LIMITE) as resposta:  # noqa: S310
             registro: dict[str, Any] = json.load(resposta)
     except urllib.error.HTTPError as erro:
         # O erro carrega a resposta aberta; fechar evita deixar a conexão para o coletor de lixo.

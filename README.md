@@ -74,7 +74,7 @@ Para garantir a melhor experiência de aprendizado, o projeto utiliza as seguint
 | **Vanilla JS** | JavaScript puro (ES6+) para interações leves, sem a carga de frameworks pesados. |
 | **HTML5/CSS3** | Estrutura semântica e estilização moderna baseada em Flexbox e Grid. |
 
-As ferramentas de qualidade (Ruff, Black, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha, veja [docs/stack.md](docs/stack.md).
+As ferramentas de qualidade (Ruff, que faz o lint e a formatação, Mypy e Pytest) estão em [Qualidade e testes](#qualidade-e-testes). Para o porquê de cada escolha, veja [docs/stack.md](docs/stack.md).
 
 ---
 
@@ -127,7 +127,7 @@ O projeto roda uma suíte de testes automatizados (`pytest`) e um portão de qua
 uv run ruff check .
 
 # Confira a formatação, sem reescrever arquivos
-uv run black --check .
+uv run ruff format --check .
 
 # Checagem de tipos
 uv run mypy app_portfolio portfolio

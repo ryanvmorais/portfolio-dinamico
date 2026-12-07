@@ -74,7 +74,7 @@ To give you the best learning experience, the project uses the following technol
 | **Vanilla JS** | Plain JavaScript (ES6+) for light interactions, without the weight of heavy frameworks. |
 | **HTML5/CSS3** | Semantic structure and modern styling based on Flexbox and Grid. |
 
-The quality tools (Ruff, Black, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice, see [docs/stack.md](docs/stack.md) (in Portuguese).
+The quality tools (Ruff, which does the linting and the formatting, Mypy and Pytest) are in [Quality and tests](#quality-and-tests). For the reasoning behind each choice, see [docs/stack.md](docs/stack.md) (in Portuguese).
 
 ---
 
@@ -127,7 +127,7 @@ The project runs an automated test suite (`pytest`) and a quality gate before an
 uv run ruff check .
 
 # Check the formatting, without rewriting files
-uv run black --check .
+uv run ruff format --check .
 
 # Type checking
 uv run mypy app_portfolio portfolio
