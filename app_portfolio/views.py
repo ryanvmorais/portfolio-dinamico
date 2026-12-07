@@ -164,7 +164,6 @@ def home(request: HttpRequest) -> HttpResponse:
 
     # --- 2. LÓGICA DO FORMULÁRIO DE CONTATO (POST) ---
     if request.method == "POST":
-
         # A. SEGURANÇA: HONEYPOT CHECK
         # O campo é invisível para pessoas; preenchido, é robô. O redirect
         # silencioso não dá ao robô sinal de que foi barrado.

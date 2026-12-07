@@ -77,6 +77,10 @@ known-first-party = ["auditoria_severidade"]
 # Seções no estilo Google (`Args:`, `Returns:`, `Raises:`), como nas docstrings.
 convention = "google"
 
+[tool.ruff.format]
+# O Markdown fica como foi escrito: os blocos de código das specs são esboços de leitura.
+exclude = ["*.md"]
+
 # --- Formatador ---
 [tool.black]
 line-length = 88
