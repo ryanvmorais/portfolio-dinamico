@@ -8,7 +8,6 @@ Mapa: procura onde fica um arquivo ou o que ele faz? Esta é a árvore comentada
 ```
 portfolio/           # Configuração do projeto Django (settings, urls raiz, wsgi/asgi)
 app_portfolio/        # A única aplicação
-scripts/              # auditoria_severidade.py: reprova o pip-audit só em severidade alta, crítica ou desconhecida (só biblioteca-padrão)
   apps.py              # AppConfig da aplicação
   models.py           # Todos os modelos de dados
   views.py             # home (GET da vitrine, habilidades agrupadas por nível + POST do contato) e servir_midia (/media/ com e sem DEBUG)
@@ -30,9 +29,12 @@ scripts/              # auditoria_severidade.py: reprova o pip-audit só em seve
   test_comentarios_templates.py # Guarda a regra dos comentários dos templates ({# #}, nunca <!-- -->)
   test_estilo_inline.py # Barra style= e <style> nos templates (a CSP não aceita estilo inline) e confere o honeypot escondido pela classe
   test_impessoalidade.py # Falha com o nome do mantenedor em arquivo versionado, skill pessoal no CLAUDE.md, em .claude/ ou nas specs, caminho da máquina dele ou link de sessão do Claude
+  test_auditoria_severidade.py # O filtro de scripts/auditoria_severidade.py, com o OSV trocado por um falso
+  test_workflows.py    # Os dois workflows que auditam o lock passam o relatório pelo filtro de severidade
   conftest.py          # Fixtures de toda a suíte: STATIC_ROOT numa pasta vazia (com avisos virando falha, o WhiteNoise derrubaria cada pedido)
   management/commands/semear_dados_demo.py # Dados fictícios (Lighthouse CI e dev)
   migrations/
+scripts/              # auditoria_severidade.py: reprova o pip-audit só em severidade alta, crítica ou desconhecida (só biblioteca-padrão)
 templates/            # Templates HTML na raiz do projeto (não dentro de app_portfolio)
   base.html
   home.html            # Única página: Hero, Sobre, Projetos, Habilidades, Contato
@@ -49,6 +51,7 @@ static/
   js/main.js           # JavaScript vanilla (menu mobile com inert, filtros, avisos, formulário AJAX)
   icons/                # SVGs de UI, social/ só com GitHub e LinkedIn; default_perfil/default_projeto.webp, favicon.webp e apple-touch-icon.png (reservas sem perfil)
   img/portfolio-django-divulgacao.jpg # Cartão da demo nas redes sociais e social preview do repositório (1280×640; o envio ao GitHub é manual, em Settings)
+manage.py              # Comandos do Django (runserver, migrate, semear_dados_demo)
 railpack.json          # Receita de build e start da Railway (uv sync --locked, collectstatic; migrate && gunicorn)
 pyproject.toml         # Gerenciado com uv. [project]=runtime, [dependency-groups].dev, [project.optional-dependencies].prod + config das ferramentas (ruff, mypy, pytest)
 uv.lock                # Lock único gerado por `uv lock` — todo o grafo pinado (NUNCA editar à mão)
@@ -63,11 +66,16 @@ CONTRIBUTING.md        # Guia de contribuição
 SECURITY.md            # Política de segurança: relato privado pelos avisos do GitHub, prazos e escopo
 CODE_OF_CONDUCT.md     # Contributor Covenant 3.0 (original em inglês); denúncia pelo relato privado do GitHub
 LICENSE                # MIT
+.gitignore             # Fora do Git: .env, banco, mídia, caches e saídas de ferramenta
+.gitattributes         # LF em todo arquivo de texto; sem isso, o hook de pre-commit não roda no Windows
+.git-blame-ignore-revs # Commits só de formatação, que o `git blame` pula
+.githooks/pre-commit   # O portão de qualidade antes de cada commit, só verificando
 .github/                # Serviços do GitHub (commitado)
   workflows/ci.yml       # CI: job "qualidade" (ruff check/ruff format/mypy/pytest) + job "seguranca" (pip-audit + check --deploy); em push na main e em PR
   workflows/pip-audit.yml # pip-audit semanal sobre o uv.lock (segunda 09:00 de São Paulo e à mão)
   workflows/codeql.yml   # CodeQL (code scanning) de Python: PR, main e semanal
-  workflows/lighthouse.yml # Lighthouse CI (config e resumo em .github/lighthouse/)
+  workflows/lighthouse.yml # Lighthouse CI
+  lighthouse/            # Limites por perfil (mobile.json e desktop.json) e resumo.py, que escreve a tabela no resumo do run
   dependabot.yml         # PRs de atualização de dependências aos domingos, agrupados por ecossistema (uv + github-actions)
   ISSUE_TEMPLATE/        # Formulário de dúvida, erro ou sugestão (+ config.yml sem issue em branco e com o atalho para o aviso privado de segurança)
   pull_request_template.md  # Corpo padrão do PR: o quê/por quê e "Closes #N"

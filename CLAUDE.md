@@ -39,8 +39,11 @@ uv run python manage.py collectstatic --noinput
 uv run pytest app_portfolio/tests.py::TestSegurancaContato::test_rate_limit_blocking -v
 uv run pytest --cov=app_portfolio --cov-report=term-missing
 
-# Auditoria de dependências (CVEs conhecidas) e postura de produção (SSL, HSTS, cookies, headers)
+# Auditoria de dependências (CVEs conhecidas): aqui falha com qualquer aviso; o CI só reprova
+# severidade alta, crítica ou desconhecida
 uv run pip-audit
+
+# Postura de produção (SSL, HSTS, cookies, headers)
 DEBUG=False uv run python manage.py check --deploy
 ```
 
