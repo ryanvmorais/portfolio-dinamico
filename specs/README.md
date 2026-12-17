@@ -49,7 +49,7 @@ requirements.md  ──(aprovação)──▶  design.md  ──(aprovação)─
 ```
 
 Não se avança de fase sem o "ok" humano — esse é o fluxo para **features
-novas**. As specs 001 a 003 foram reconstruídas por **engenharia reversa** de
+novas**. As specs 000 a 003 foram reconstruídas por **engenharia reversa** de
 um projeto já funcionando (exceção ao fluxo normal), então já
 nascem com `status: concluído` e `tasks.md` inteiramente `[x]`. A 004 nasceu de
 uma auditoria de interface e foi escrita junto da correção, por decisão do
@@ -65,6 +65,7 @@ Cada fase termina num portão de aprovação antes de a próxima começar.
 
 | # | Spec | Status | Descrição |
 |---|---|---|---|
+| 000 | [fundacao](000-fundacao/) | concluído | Esqueleto do repositório: ambiente e lock, portão de qualidade, CI, cadeia de suprimentos, proteção da `main`, comunidade e documentação |
 | 001 | [vitrine-portfolio](001-vitrine-portfolio/) | concluído | Perfil, projetos, tecnologias, habilidades e estatísticas na home |
 | 002 | [formulario-contato](002-formulario-contato/) | concluído | Honeypot, rate limit, sanitização XSS e notificação por e-mail |
 | 003 | [configuracao-seguranca](003-configuracao-seguranca/) | concluído | Settings, CSP, admin ofuscado, hardening de produção e CI de segurança; adendo: CSP sem estilo inline |
@@ -74,9 +75,9 @@ Cada fase termina num portão de aprovação antes de a próxima começar.
 | 007 | [descoberta](007-descoberta/) | concluído | Demo identificada como demonstração para buscadores e redes sociais: `URL_PUBLICA`, canonical, `og:*`, `twitter:card`, ícone de tela inicial, `robots.txt`, `sitemap.xml` e `security.txt` |
 | 008 | [redesenho-da-home](008-redesenho-da-home/) | concluído | Home para quem avalia: hero com foto e disponibilidade, projetos logo depois, estudo de caso, habilidades provadas pelos projetos, rodapé lido do perfil e marca gerada das iniciais; adendos: hero com duas ações e foto maior no celular; telefone do perfil sem uso; vitrine completa e proporcional |
 
-> As specs 001 a 003 foram reconstruídas por **engenharia reversa** do código
-> existente, na modernização de 2026-09-11, que também incluiu uma
-> auditoria de segurança completa e a migração de `pip` para `uv`.
+> A engenharia reversa das specs 001 a 003 foi feita na modernização de
+> 2026-09-11, que também incluiu uma auditoria de segurança completa e a migração
+> de `pip` para `uv`. A da 000, o esqueleto que sustenta todas, é de 2026-12-17.
 
 ## Notas de manutenção (gotchas)
 
