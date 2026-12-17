@@ -39,11 +39,13 @@ _NOME = re.compile(r"\bRyan\b")
 
 # Skill pessoal citada como comando (``/idioma``, ``/spec``...). O lookbehind descarta
 # caminhos como ``docs/stack.md``, onde a barra vem colada a outra palavra. As famílias
-# ``auditoria-`` e ``atualizar-`` vão por padrão, para cobrir as skills novas delas.
+# ``auditoria-``, ``atualizar-`` e ``enxugar-`` vão por padrão, para cobrir as skills
+# novas delas.
 _SKILL_PESSOAL = re.compile(
     r"(?<![\w./-])/(idioma|spec|estilo-arquivos|fechar-sessao|revisar-dependabot"
     r"|nova-interface|stack|novo-projeto|preparar-release|qualidade-python|qualidade"
-    r"|limpar-branches|enxugar-memoria|auditoria-[a-z]+|atualizar-[a-z]+)\b"
+    r"|limpar-branches|retrospectiva|auditoria-[a-z]+|atualizar-[a-z]+"
+    r"|enxugar-[a-z]+)\b"
 )
 
 # Onde a citação de skill pessoal confunde quem contribui: as instruções ao Claude e as
@@ -190,6 +192,8 @@ def test_padrao_do_nome(linha: str, casa: bool) -> None:
         "/qualidade-python",
         "/limpar-branches",
         "/enxugar-memoria",
+        "/enxugar-skill",
+        "/retrospectiva",
         "/auditoria-testes",
         "/auditoria-impessoalidade",
         "/atualizar-qualquer-coisa",
