@@ -12,10 +12,9 @@ __pycache__/
 # O banco de dados SQLite nunca deve ir para o GitHub (contém dados de teste e senhas locais)
 db.sqlite3
 db.sqlite3-journal
-# Pasta de mídia (fotos que você sobe no admin) deve ficar fora do Git
-media/*
-# Exceção: o .gitkeep mantém a pasta no clone (media/* ignora o conteúdo, não a pasta).
-!media/.gitkeep
+# Pasta de mídia (fotos que você sobe no admin) deve ficar fora do Git; o Django a cria no
+# primeiro upload.
+media/
 # Pasta gerada pelo collectstatic (usada apenas no deploy)
 staticfiles/
 # Cache em arquivo do rate limit (CacheArquivoAtomico), só de execução e local

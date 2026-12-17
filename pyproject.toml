@@ -131,7 +131,8 @@ django_settings_module = "portfolio.settings"
 # --- Cobertura ---
 [tool.coverage.run]
 source = ["app_portfolio"]
-omit = ["*/migrations/*", "*/tests/*"]
+# Os testes ficam ao lado do código: sem tirá-los, a porcentagem mediria também a suíte.
+omit = ["*/migrations/*", "*/tests.py", "*/test_*.py", "*/conftest.py"]
 
 # --- Testes ---
 [tool.pytest]
